@@ -5,11 +5,12 @@ Usage (test rapide en ligne de commande) :
     python -m regtrack.search "pratiques interdites" --law "AI Act" --version 2024 --mode sparse
 """
 import argparse
+from functools import lru_cache
 
 from langchain_core.documents import Document
 from qdrant_client import models
 
-from regtrack.config import TOP_K
+from regtrack.config import N_CANDIDATES, RERANKER_MODEL, TOP_K
 from regtrack.store import get_store
 
 
@@ -30,6 +31,25 @@ def search(query: str, k: int = TOP_K, mode: str = "hybrid", **filters) -> list[
     return get_store(mode).similarity_search(query, k=k, filter=build_filter(**filters))
 
 
+@lru_cache
+def get_reranker():
+    from sentence_transformers import CrossEncoder
+    return CrossEncoder(RERANKER_MODEL)
+
+
+def retrieve(query: str, k: int = TOP_K, mode: str = "hybrid", rerank: bool = True,
+             **filters) -> list[Document]:
+    """Recherche complète : N_CANDIDATES candidats, puis reranking cross-encoder -> top k."""
+    if not rerank:
+        return search(query, k=k, mode=mode, **filters)
+    candidates = search(query, k=N_CANDIDATES, mode=mode, **filters)
+    if not candidates:
+        return []
+    scores = get_reranker().predict([(query, d.page_content) for d in candidates])
+    ranked = sorted(zip(candidates, scores), key=lambda x: x[1], reverse=True)
+    return [doc for doc, _ in ranked[:k]]
+
+
 def citation(doc: Document) -> str:
     """Citation lisible, ex. « RGPD (2016), art. 33 »."""
     m = doc.metadata
@@ -43,9 +63,11 @@ def main() -> None:
     parser.add_argument("--mode", choices=["dense", "sparse", "hybrid"], default="hybrid")
     parser.add_argument("--law")
     parser.add_argument("--version")
+    parser.add_argument("--rerank", action="store_true", help="activer le reranking")
     args = parser.parse_args()
 
-    docs = search(args.query, k=args.k, mode=args.mode, law=args.law, version=args.version)
+    docs = retrieve(args.query, k=args.k, mode=args.mode, rerank=args.rerank,
+                    law=args.law, version=args.version)
     for rank, doc in enumerate(docs, start=1):
         title = doc.metadata.get("article_title", "")
         print(f"{rank}. {citation(doc)} - {title}")
