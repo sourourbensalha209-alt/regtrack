@@ -15,7 +15,7 @@ fastembed
 sentence-transformers
 
 # MCP
-mcp
+mcp[cli]
 
 # Ingestion
 requests
