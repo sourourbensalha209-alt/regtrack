@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RegTrack · Veille réglementaire</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<style>
+:root{--navy:#0b1f4b;--blue:#1d4ed8;--bg:#f4f6fa;--card:#fff;--line:#e3e8f0;--text:#0f172a;--muted:#64748b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px}
+header{background:var(--navy);color:#fff;padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:.7rem;font-weight:700;font-size:1.2rem;letter-spacing:-.01em}
+.logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);display:grid;place-items:center;font-size:18px}
+.tagline{color:#a5b4d4;font-size:.85rem}
+.layout{display:grid;grid-template-columns:290px 1fr;gap:1.5rem;max-width:1280px;margin:1.5rem auto;padding:0 1.5rem}
+aside{display:flex;flex-direction:column;gap:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.2rem;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.card h3{margin:0 0 .8rem;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.status{display:flex;align-items:center;gap:.5rem;font-size:.85rem;margin-bottom:.8rem}
+.dot{width:9px;height:9px;border-radius:50%;background:#94a3b8}.dot.ok{background:#16a34a}.dot.ko{background:#dc2626}
+.law{padding:.6rem 0;border-top:1px solid var(--line)}.law:first-of-type{border-top:0}
+.law b{display:block;font-size:.9rem}.law small{color:var(--muted)}
+.tag{display:inline-block;font-size:.68rem;font-weight:600;padding:1px 8px;border-radius:99px;margin-left:.3rem;background:#dcfce7;color:#166534}
+.tag.prop{background:#fef3c7;color:#92400e}
+.hist{display:block;width:100%;text-align:left;background:none;border:0;padding:.4rem .2rem;color:var(--text);font:inherit;font-size:.85rem;cursor:pointer;border-radius:6px}
+.hist:hover{background:var(--bg)}
+.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:.65rem 1rem;font-size:.85rem;margin-bottom:1rem}
+.tabs{display:flex;gap:.3rem;border-bottom:1px solid var(--line);margin-bottom:1.2rem}
+.tab{background:none;border:0;padding:.7rem 1.1rem;font:inherit;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab.on{color:var(--blue);border-color:var(--blue);font-weight:600}
+.search{display:flex;gap:.6rem}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;font:inherit;background:#fff;resize:vertical}
+textarea:focus,input:focus{outline:2px solid #bfdbfe;border-color:var(--blue)}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:.8rem 1.5rem;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#1e40af}.btn:disabled{opacity:.6;cursor:wait}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 1.4rem}
+.chip{background:#fff;border:1px solid var(--line);border-radius:99px;padding:.4rem .9rem;font:inherit;font-size:.82rem;color:var(--text);cursor:pointer}
+.chip:hover{border-color:var(--blue);color:var(--blue)}
+.answer{line-height:1.65}.answer p:first-child{margin-top:0}
+.mode{display:inline-block;font-size:.72rem;font-weight:600;padding:3px 10px;border-radius:99px;background:#dbeafe;color:#1e40af;margin-bottom:.8rem}
+.mode.cmp{background:#fce7f3;color:#9d174d}
+.src{display:flex;gap:.8rem;padding:.8rem 0;border-top:1px solid var(--line)}.src:first-of-type{border-top:0}
+.num{flex:none;width:26px;height:26px;border-radius:7px;background:var(--navy);color:#fff;font-size:.78rem;font-weight:600;display:grid;place-items:center}
+.src b{font-size:.92rem}.src div div{color:var(--muted);font-size:.85rem}
+.src a{color:var(--blue);font-size:.82rem;font-weight:500;text-decoration:none}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
+.diff{font-size:.85rem;line-height:1.65;max-height:480px;overflow:auto;background:#fff}
+.diff del{background:#fee2e2;color:#991b1b}.diff ins{background:#dcfce7;color:#166534;text-decoration:none}
+.coltitle{font-weight:600;font-size:.85rem;color:var(--navy);margin-bottom:.5rem}
+.row{display:flex;gap:.6rem;align-items:end}.row label{font-size:.8rem;color:var(--muted);display:block;margin-bottom:.3rem}
+.loading{display:flex;align-items:center;gap:.8rem;color:var(--muted)}
+.spin{width:20px;height:20px;border:3px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.err{color:#991b1b;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:.8rem 1rem}
+.hidden{display:none}
+footer{text-align:center;color:var(--muted);font-size:.78rem;padding:1.5rem}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">⚖️</div>RegTrack</div>
+  <div class="tagline">Veille réglementaire · RGPD &amp; AI Act</div>
+</header>
+
+<div class="layout">
+  <aside>
+    <div class="card">
+      <h3>Corpus</h3>
+      <div class="status"><span class="dot" id="dot"></span><span id="status">Connexion…</span></div>
+      <div id="corpus"></div>
+    </div>
+    <div class="card hidden" id="histCard"><h3>Historique</h3><div id="hist"></div></div>
+  </aside>
+
+  <main>
+    <div class="warn">⚠️ Outil d'aide à la lecture, pas un avis juridique. Vérifiez toujours les textes officiels.</div>
+    <div class="tabs">
+      <button class="tab on" data-tab="ask">Poser une question</button>
+      <button class="tab" data-tab="cmp">Comparer des versions</button>
+    </div>
+
+    <section id="ask">
+      <div class="search">
+        <textarea id="q" rows="2" placeholder="Posez votre question sur le RGPD ou l'AI Act…"></textarea>
+        <button class="btn" id="go">Rechercher</button>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div id="out"></div>
+    </section>
+
+    <section id="cmp" class="hidden">
+      <div class="card">
+        <div class="row">
+          <div style="width:140px"><label for="art">Article n°</label><input type="text" id="art" value="5"></div>
+          <button class="btn" id="goc">Comparer</button>
+          <span style="color:var(--muted);font-size:.85rem">AI Act : proposition 2021 → version finale 2024</span>
+        </div>
+      </div>
+      <div id="outc" style="margin-top:1rem"></div>
+    </section>
+  </main>
+</div>
+<footer>RegTrack · RAG hybride, agent LangGraph, serveur MCP</footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md = t => DOMPurify.sanitize(marked.parse(String(t ?? "")));
+const EXAMPLES = [
+  "Quelles obligations pour un système d'IA à haut risque ?",
+  "Quel est le délai de notification d'une violation de données ?",
+  "Quelles pratiques d'IA sont interdites ?"
+];
+const past = [];
+
+async function post(path, body) {
+  const r = await fetch(path, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.detail || `Erreur ${r.status}`);
+  return data;
+}
+const loading = (el, msg) => el.innerHTML = `<div class="card loading"><div class="spin"></div>${esc(msg)}</div>`;
+const fail = (el, e) => el.innerHTML = `<div class="err">${esc(e.message)}</div>`;
+
+// onglets
+document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t === b));
+  $("#ask").classList.toggle("hidden", b.dataset.tab !== "ask");
+  $("#cmp").classList.toggle("hidden", b.dataset.tab !== "cmp");
+});
+
+// corpus
+(async () => {
+  try {
+    const list = await (await fetch("/corpus")).json();
+    $("#dot").className = "dot ok"; $("#status").textContent = "API connectée";
+    $("#corpus").innerHTML = list.map(c => `<div class="law"><b>${esc(c.law)} · ${esc(c.version)}
+      <span class="tag ${c.status === "proposition" ? "prop" : ""}">${esc(c.status.replace("_", " "))}</span></b>
+      <small>${esc(c.date)}</small></div>`).join("");
+  } catch { $("#dot").className = "dot ko"; $("#status").textContent = "API injoignable"; }
+})();
+
+// exemples
+$("#chips").innerHTML = EXAMPLES.map(e => `<button class="chip">${esc(e)}</button>`).join("");
+document.querySelectorAll(".chip").forEach(c => c.onclick = () => ask(c.textContent));
+
+function renderAnswer(d) {
+  const cmp = d.intent === "compare";
+  const src = (d.sources || []).map(s => `<div class="src"><div class="num">${esc(s.n ?? "•")}</div><div>
+      <b>${esc(s.citation)}</b><div>${esc(s.title || "")}</div>
+      ${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">Texte officiel EUR-Lex ↗</a>` : ""}</div></div>`).join("");
+  $("#out").innerHTML = `<div class="card"><span class="mode ${cmp ? "cmp" : ""}">${cmp ? "Comparaison de versions" : "Recherche dans les textes"}</span>
+    <div class="answer">${md(d.answer)}</div></div>
+    <div class="card" style="margin-top:1rem"><h3>Sources</h3>${src || "<small>Aucune source.</small>"}</div>`;
+}
+
+function renderHistory() {
+  $("#histCard").classList.toggle("hidden", !past.length);
+  $("#hist").innerHTML = past.map((p, i) => `<button class="hist" data-i="${i}">${esc(p.question.slice(0, 55))}</button>`).join("");
+  document.querySelectorAll(".hist").forEach(b => b.onclick = () => { $("#q").value = past[b.dataset.i].question; renderAnswer(past[b.dataset.i]); });
+}
+
+async function ask(q) {
+  q = (q ?? $("#q").value).trim();
+  if (!q) return;
+  $("#q").value = q; $("#go").disabled = true;
+  loading($("#out"), "Analyse des textes en cours… la première requête peut prendre une à deux minutes.");
+  try {
+    const d = await post("/ask", {question: q});
+    past.unshift(d); renderAnswer(d); renderHistory();
+  } catch (e) { fail($("#out"), e); }
+  $("#go").disabled = false;
+}
+$("#go").onclick = () => ask();
+$("#q").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) ask(); });
+
+// comparaison
+function wordDiff(a, b) {
+  const x = a.split(/\s+/).filter(Boolean), y = b.split(/\s+/).filter(Boolean), n = x.length, m = y.length;
+  const dp = Array.from({length: n + 1}, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--)
+    dp[i][j] = x[i] === y[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  const L = [], R = []; let i = 0, j = 0;
+  while (i < n && j < m) {
+    if (x[i] === y[j]) { L.push(esc(x[i++])); R.push(esc(y[j++])); }
+    else if (dp[i + 1][j] >= dp[i][j + 1]) L.push(`<del>${esc(x[i++])}</del>`);
+    else R.push(`<ins>${esc(y[j++])}</ins>`);
+  }
+  while (i < n) L.push(`<del>${esc(x[i++])}</del>`);
+  while (j < m) R.push(`<ins>${esc(y[j++])}</ins>`);
+  return [L.join(" "), R.join(" ")];
+}
+
+$("#goc").onclick = async () => {
+  const art = $("#art").value.trim(); if (!art) return;
+  $("#goc").disabled = true; loading($("#outc"), "Comparaison en cours…");
+  try {
+    const res = await post("/compare", {article: art});
+    const [l, r] = wordDiff(String(res.old?.text ?? ""), String(res.new?.text ?? ""));
+    $("#outc").innerHTML = `<div class="card"><h3>Résumé des changements · article ${esc(art)}</h3><div class="answer">${md(res.summary)}</div></div>
+      <div class="cols">
+        <div class="card"><div class="coltitle">2021 · proposition</div><div class="diff">${l}</div></div>
+        <div class="card"><div class="coltitle">2024 · version finale</div><div class="diff">${r}</div></div>
+      </div><p style="color:var(--muted);font-size:.8rem">Rouge : texte supprimé · Vert : texte ajouté</p>`;
+  } catch (e) { fail($("#outc"), e); }
+  $("#goc").disabled = false;
+};
+</script>
+</body>
+</html>

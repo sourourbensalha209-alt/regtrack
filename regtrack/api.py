@@ -8,7 +8,9 @@ Les modules lourds (modèles, Qdrant) sont importés à la demande, pour que le 
 de l'API et les tests restent instantanés.
 """
 import importlib
+from pathlib import Path
 
+from fastapi.responses import FileResponse
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
@@ -18,6 +20,12 @@ app = FastAPI(title="RegTrack API", version="0.1.0",
               description="Questions sur des textes réglementaires, avec citations. "
                           "Outil d'aide à la lecture, pas un avis juridique.")
 
+UI_FILE = Path(__file__).resolve().parent.parent / "ui" / "index.html"
+
+
+@app.get("/", include_in_schema=False)
+def index():
+    return FileResponse(UI_FILE)
 
 class AskRequest(BaseModel):
     question: str = Field(min_length=3, max_length=1000)

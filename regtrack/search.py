@@ -55,22 +55,79 @@ def citation(doc: Document) -> str:
     m = doc.metadata
     return f"{m['law']} ({m['version']}), art. {m['article']}"
 
+def deduplicate_articles(docs: list[Document]) -> list[Document]:
+    """Garde le meilleur chunk de chaque article pour l'affichage."""
+    seen = set()
+    unique = []
+
+    for doc in docs:
+        meta = doc.metadata
+
+        key = (
+            meta.get("law"),
+            meta.get("version"),
+            str(meta.get("article", "")).strip().lower()
+        )
+
+        if key in seen:
+            continue
+
+        seen.add(key)
+        unique.append(doc)
+
+    return unique
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Recherche RegTrack")
     parser.add_argument("query")
     parser.add_argument("-k", type=int, default=TOP_K)
-    parser.add_argument("--mode", choices=["dense", "sparse", "hybrid"], default="hybrid")
+    parser.add_argument(
+        "--mode",
+        choices=["dense", "sparse", "hybrid"],
+        default="hybrid"
+    )
     parser.add_argument("--law")
     parser.add_argument("--version")
-    parser.add_argument("--rerank", action="store_true", help="activer le reranking")
+    parser.add_argument(
+        "--rerank",
+        action="store_true",
+        help="activer le reranking"
+    )
+    parser.add_argument(
+        "--include-proposals",
+        action="store_true",
+        help="inclure les propositions de textes non en vigueur"
+    )
+
     args = parser.parse_args()
 
-    docs = retrieve(args.query, k=args.k, mode=args.mode, rerank=args.rerank,
-                    law=args.law, version=args.version)
+    candidate_k = max(args.k, N_CANDIDATES)
+
+    status_filter = (
+        None if args.include_proposals else "en_vigueur"
+    )
+
+    docs = retrieve(
+        args.query,
+        k=candidate_k,
+        mode=args.mode,
+        rerank=args.rerank,
+        law=args.law,
+        version=args.version,
+        status=status_filter
+    )
+
+    docs = deduplicate_articles(docs)[:args.k]
+
+    if not docs:
+        print("Aucun résultat trouvé.")
+        return
+
     for rank, doc in enumerate(docs, start=1):
         title = doc.metadata.get("article_title", "")
         print(f"{rank}. {citation(doc)} - {title}")
+
 
 
 if __name__ == "__main__":
