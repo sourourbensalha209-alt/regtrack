@@ -18,8 +18,18 @@ ARTICLES_FILE = PROCESSED_DIR / "articles.jsonl"
 BENCHMARK_DIR = ROOT / "benchmark"
 
 # --- Qdrant -----------------------------------------------------------------
+# Par défaut : serveur Qdrant sous Docker (docker compose up -d).
+# Sans Docker : définir QDRANT_PATH=qdrant_local dans .env (mode embarqué, même API).
 QDRANT_URL = os.getenv("QDRANT_URL", "http://localhost:6333")
+QDRANT_PATH = os.getenv("QDRANT_PATH", "")
 COLLECTION_NAME = os.getenv("COLLECTION_NAME", "regtrack")
+
+
+def qdrant_location() -> dict:
+    """Arguments de connexion Qdrant : serveur (url) ou mode local (path)."""
+    if QDRANT_PATH:
+        return {"path": str(ROOT / QDRANT_PATH)}
+    return {"url": QDRANT_URL}
 
 # --- Modèles ----------------------------------------------------------------
 # Multilingue : le corpus est en français (le MiniLM du TP est anglais).
