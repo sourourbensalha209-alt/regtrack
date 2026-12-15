@@ -24,14 +24,38 @@ ARTICLE_RE = re.compile(r"^Article\s+(premier|\d+(?:\s*(?:bis|ter|quater))?)\s*$
 END_RE = re.compile(r"^(Fait à .+|ANNEXE\b.*)$")
 
 
-def download(source: Source) -> None:
-    """Télécharge la page HTML officielle d'un texte."""
+MIN_HTML_SIZE = 50_000  # une vraie page de règlement fait plusieurs centaines de Ko
+
+
+def manual_download_help(source: Source) -> str:
+    return (f"\n  -> Téléchargez la page à la main :\n"
+            f"     1. Ouvrez {source.url}\n"
+            f"     2. Ctrl+S, type « Page Web, HTML uniquement »\n"
+            f"     3. Enregistrez-la sous {source.raw_file}\n")
+
+
+def download(source: Source) -> bool:
+    """Télécharge la page HTML officielle d'un texte.
+
+    EUR-Lex protège parfois son site contre les robots (réponse vide ou page de
+    vérification). Dans ce cas on n'écrase rien et on explique le téléchargement manuel.
+    """
     source.raw_file.parent.mkdir(parents=True, exist_ok=True)
-    resp = requests.get(source.url, timeout=60,
-                        headers={"User-Agent": "RegTrack/1.0 (projet etudiant)"})
-    resp.raise_for_status()
+    resp = requests.get(source.url, timeout=60, headers={
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) RegTrack/1.0",
+        "Accept-Language": "fr-FR,fr;q=0.9"})
+    if resp.status_code != 200 or len(resp.text) < MIN_HTML_SIZE:
+        print(f"[download] ÉCHEC {source.law} {source.version} "
+              f"(HTTP {resp.status_code}, {len(resp.text)} caractères : "
+              f"protection anti-robot d'EUR-Lex)" + manual_download_help(source))
+        return False
     source.raw_file.write_text(resp.text, encoding="utf-8")
     print(f"[download] {source.law} {source.version} -> {source.raw_file.name}")
+    return True
+
+
+def is_valid_raw(source: Source) -> bool:
+    return source.raw_file.exists() and source.raw_file.stat().st_size >= MIN_HTML_SIZE
 
 
 def html_to_lines(html: str) -> list[str]:
@@ -119,9 +143,12 @@ def main() -> None:
 
     all_records = []
     for source in CORPUS:
-        if args.download or not source.raw_file.exists():
+        if args.download or not is_valid_raw(source):
             download(source)
-        lines = html_to_lines(source.raw_file.read_text(encoding="utf-8"))
+        if not is_valid_raw(source):
+            print(f"[skip] {source.raw_file.name} absent ou vide" + manual_download_help(source))
+            continue
+        lines = html_to_lines(source.raw_file.read_text(encoding="utf-8", errors="ignore"))
         articles = split_articles(lines)
         records = build_chunks(source, articles)
         print(f"[parse] {source.law} {source.version}: "

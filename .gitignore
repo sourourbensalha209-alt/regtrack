@@ -8,3 +8,4 @@ venv/
 qdrant_storage/
 data/raw/*.html
 .DS_Store
+data/raw/*_files/
