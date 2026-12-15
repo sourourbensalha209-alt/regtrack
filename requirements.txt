@@ -31,3 +31,6 @@ streamlit
 
 # Tests
 pytest
+
+fastapi
+uvicorn
