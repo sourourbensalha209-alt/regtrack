@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ragas_cache/
+qdrant_storage/
+data/raw/*.html
+.DS_Store
