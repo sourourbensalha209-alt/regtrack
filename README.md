@@ -36,34 +36,64 @@ Source : [EUR-Lex](https://eur-lex.europa.eu), versions françaises.
 
 ```bash
 git clone <url-du-depot> && cd regtrack
-python -m venv .venv && source .venv/bin/activate   # Windows : .venv\Scripts\activate
-pip install -r requirements.txt
-cp .env.example .env                                # puis renseigner GROQ_API_KEY
-docker compose up -d                                # lance Qdrant sur le port 6333
+python -m venv .venv
+.venv\Scripts\activate            # Linux/macOS : source .venv/bin/activate
+pip install -r requirements-lock.txt
+cp .env.example .env              # renseigner GROQ_API_KEY
+docker compose up -d              # Qdrant 1.15.1 sur le port 6333
 ```
 
 ## Utilisation
 
 ```bash
-python -m regtrack.ingest --download   # 1. télécharge et découpe les textes article par article
+python -m regtrack.ingest            # découpe les HTML de data/raw/ (ajouter --download pour EUR-Lex)
+python -m regtrack.index --recreate  # indexation hybride dense + BM25 dans Qdrant
+python -m regtrack.agent "Quel est le délai de notification d'une violation de données ?"
+python -m regtrack.mcp_server        # serveur MCP (stdio), 5 outils
+uvicorn regtrack.api:app --reload    # API + interface web
 ```
 
-_(les étapes suivantes sont ajoutées au fil du projet)_
+> EUR-Lex bloque parfois le téléchargement automatique (HTTP 202). Enregistrez alors les pages
+> à la main dans `data/raw/` (voir le message affiché par `ingest`).
 
-## Structure du dépôt
+## Architecture
 
+Question → agent LangGraph (`understand` → `answer` | `compare` → `finalize`) →
+RAG hybride (dense + BM25 → reranking cross-encoder) ou comparaison de versions →
+réponse avec citations + avertissement.
+
+Outils MCP : `list_corpus`, `search_articles`, `get_article`,
+`compare_article_versions`, `fetch_official_text`.
+
+## Évaluation (une commande)
+
+```bash
+python -m regtrack.benchmark            # récupération : Hit@k, MRR
+python -m regtrack.eval_generation      # fidélité, pertinence, exactitude des citations
 ```
-regtrack/
-├── regtrack/          # code source
-│   ├── config.py      # configuration centrale (modèles, collection, corpus)
-│   └── ingest.py      # téléchargement EUR-Lex + découpage par article
-├── data/
-│   ├── raw/           # HTML téléchargés (non versionnés)
-│   └── processed/     # articles.jsonl
-├── benchmark/         # questions annotées et résultats
-├── tests/             # tests unitaires (pytest)
-└── docs/              # rapport technique, schémas
-```
+
+| Métrique | Résultat |
+|---|---|
+| Questions | 24 (objectif : 100) |
+| Hit@1 / Hit@3 / Hit@5 | 75 % / 100 % / 100 % |
+| MRR | 0,875 |
+| Comparaison AI Act | 6/6 articles retrouvés |
+| Fidélité | 86 % |
+| Pertinence | 84,3 % |
+| Exactitude des citations | 87,1 % |
+
+> Note : l'évaluation de génération a rencontré des limitations de débit
+> Groq (HTTP 429). Les scores de fidélité et de pertinence sont calculés
+> sur les évaluations du juge effectivement réussies ; leur effectif peut
+> être inférieur à 24. L'exactitude des citations est évaluée sur les 24 questions.
+
+## Limites
+
+- Corpus limité à 3 textes en français.
+- Comparaison de versions uniquement pour l'AI Act (2021 vs 2024) ; les renumérotations
+  d'articles font retomber sur une recherche classique.
+- Hit@1 à 75 % : le reranking ne place pas toujours le bon article en tête.
+- Outil d'aide à la lecture, pas un avis juridique.
 
 ## Tests
 

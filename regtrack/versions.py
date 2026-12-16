@@ -13,29 +13,76 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from qdrant_client import models
 
-from regtrack.config import COLLECTION_NAME
+from regtrack.config import COLLECTION_NAME, CHUNK_OVERLAP
 from regtrack.llm import get_llm
 from regtrack.store import get_store
 from regtrack.utils import diff_articles
 
 
+
 def get_article(law: str, version: str, article: str) -> dict | None:
-    """Texte complet d'un article (tous ses chunks, dans l'ordre) + métadonnées."""
+    """Reconstruit un article complet en supprimant les chevauchements entre chunks."""
     flt = models.Filter(must=[
-        models.FieldCondition(key="metadata.law", match=models.MatchValue(value=law)),
-        models.FieldCondition(key="metadata.version", match=models.MatchValue(value=version)),
-        models.FieldCondition(key="metadata.article", match=models.MatchValue(value=str(article))),
+        models.FieldCondition(
+            key="metadata.law",
+            match=models.MatchValue(value=law)
+        ),
+        models.FieldCondition(
+            key="metadata.version",
+            match=models.MatchValue(value=version)
+        ),
+        models.FieldCondition(
+            key="metadata.article",
+            match=models.MatchValue(value=str(article))
+        ),
     ])
-    points, _ = get_store().client.scroll(COLLECTION_NAME, scroll_filter=flt, limit=50,
-                                          with_payload=True, with_vectors=False)
+
+    points, _ = get_store().client.scroll(
+        COLLECTION_NAME,
+        scroll_filter=flt,
+        limit=50,
+        with_payload=True,
+        with_vectors=False
+    )
+
     if not points:
         return None
-    parts = sorted(points, key=lambda p: p.payload["metadata"]["part"])
+
+    parts = sorted(
+        points,
+        key=lambda p: p.payload["metadata"]["part"]
+    )
+
     meta = parts[0].payload["metadata"]
-    # chaque chunk commence par une ligne d'en-tête « Loi (version) - Article N - Titre »
-    body = "\n".join(p.payload["page_content"].split("\n", 1)[-1] for p in parts)
-    return {"law": law, "version": version, "article": str(article),
-            "title": meta.get("article_title", ""), "url": meta.get("url", ""), "text": body}
+    body = ""
+
+    for point in parts:
+        content = point.payload["page_content"]
+        part_text = content.split("\n", 1)[-1]
+
+        if body:
+            max_overlap = min(CHUNK_OVERLAP, len(body), len(part_text))
+
+            for size in range(max_overlap, 0, -1):
+                if body.endswith(part_text[:size]):
+                    part_text = part_text[size:].lstrip("\n")
+                    break
+
+            body += "\n" + part_text
+        else:
+            body = part_text
+
+    return {
+        "law": law,
+        "version": version,
+        "article": str(article),
+        "title": meta.get("article_title", ""),
+        "url": meta.get("url", ""),
+        "text": body
+    }
+
+
+
 
 
 
@@ -43,11 +90,61 @@ def get_article(law: str, version: str, article: str) -> dict | None:
 
 
 SUMMARY_PROMPT = ChatPromptTemplate.from_template(
-    "Compare deux versions de l'article {article} du texte « {law} ».\n"
-    "Version {v_old} :\n{old}\n\nVersion {v_new} :\n{new}\n\n"
-    "En français, liste en 3 à 6 puces les changements de fond (ajouts, suppressions, "
-    "modifications de règles ou de seuils). N'invente rien : appuie-toi uniquement sur ces "
-    "deux textes. Termine par une phrase de synthèse.")
+    """Tu es un assistant spécialisé dans la comparaison fidèle de textes réglementaires européens.
+
+Compare les deux versions de l'article {article} du texte « {law} ».
+
+VERSION ANCIENNE ({v_old}) :
+{old}
+
+VERSION NOUVELLE ({v_new}) :
+{new}
+
+RÈGLES OBLIGATOIRES :
+
+1. Réponds exclusivement en français.
+2. Analyse attentivement les deux textes avant de rédiger.
+3. Vérifie chaque point, sous-point et paragraphe dans les deux versions.
+4. N'oublie aucun changement important, notamment les nouveaux points ajoutés.
+5. Distingue clairement :
+   - Modification : une disposition existe dans les deux versions, mais son contenu change.
+   - Ajout : une disposition apparaît uniquement dans la nouvelle version.
+   - Suppression : une disposition présente dans l'ancienne version disparaît.
+6. Fais correspondre les dispositions selon leur contenu, et pas uniquement selon leur numéro.
+7. Signale explicitement les changements de numérotation.
+8. Cite de courts extraits exacts des deux versions pour justifier chaque changement.
+9. Vérifie précisément les nombres, dates, délais, exceptions et références juridiques.
+10. Ne confonds jamais une durée de peine encourue, un seuil de peine, une durée d'autorisation ou un délai administratif.
+11. N'invente aucune sanction, obligation, exception ou conséquence juridique.
+12. Ne présente jamais une interprétation comme une disposition explicitement écrite.
+13. Si un passage est incomplet, ambigu ou absent des textes fournis, indique-le.
+14. Si tu ne peux pas vérifier une information dans les textes, ne l'affirme pas.
+15. Présente entre 4 et 8 changements importants si le contenu le permet. Ne crée pas de changements artificiels pour atteindre ce nombre.
+
+FORMAT DE RÉPONSE :
+
+### Changements principaux
+
+Pour chaque changement :
+
+- **Type :** Ajout / Suppression / Modification
+- **Référence :** point ou paragraphe concerné dans chaque version.
+- **Ancienne version :** formulation exacte ou résumé fidèle.
+- **Nouvelle version :** formulation exacte ou résumé fidèle.
+- **Explication :** différence précise entre les deux dispositions.
+
+### Éléments inchangés
+Mentionne brièvement les dispositions importantes qui restent identiques, si cela est utile.
+
+### Synthèse
+Présente les évolutions essentielles sans ajouter d'interprétation juridique.
+
+La fidélité aux textes prime sur la longueur du résumé.
+Ne complète jamais les textes avec des connaissances externes.
+"""
+)
+
+
 
 
 def compare_versions(law: str, article: str, v_old: str, v_new: str,

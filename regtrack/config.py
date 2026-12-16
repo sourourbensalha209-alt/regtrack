@@ -26,10 +26,9 @@ COLLECTION_NAME = os.getenv("COLLECTION_NAME", "regtrack")
 
 
 def qdrant_location() -> dict:
-    """Arguments de connexion Qdrant : serveur (url) ou mode local (path)."""
     if QDRANT_PATH:
         return {"path": str(ROOT / QDRANT_PATH)}
-    return {"url": QDRANT_URL}
+    return {"url": QDRANT_URL, "timeout": 120}
 
 # --- Modèles ----------------------------------------------------------------
 # Multilingue : le corpus est en français (le MiniLM du TP est anglais).

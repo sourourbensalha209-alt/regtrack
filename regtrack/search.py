@@ -37,17 +37,38 @@ def get_reranker():
     return CrossEncoder(RERANKER_MODEL)
 
 
+
 def retrieve(query: str, k: int = TOP_K, mode: str = "hybrid", rerank: bool = True,
              **filters) -> list[Document]:
-    """Recherche complète : N_CANDIDATES candidats, puis reranking cross-encoder -> top k."""
-    if not rerank:
-        return search(query, k=k, mode=mode, **filters)
-    candidates = search(query, k=N_CANDIDATES, mode=mode, **filters)
+    """Recherche, reranking et déduplication par article."""
+
+    candidate_k = max(k, N_CANDIDATES)
+
+    candidates = search(
+        query,
+        k=candidate_k,
+        mode=mode,
+        **filters
+    )
+
     if not candidates:
         return []
-    scores = get_reranker().predict([(query, d.page_content) for d in candidates])
-    ranked = sorted(zip(candidates, scores), key=lambda x: x[1], reverse=True)
-    return [doc for doc, _ in ranked[:k]]
+
+    if rerank:
+        scores = get_reranker().predict(
+            [(query, doc.page_content) for doc in candidates]
+        )
+        ranked = sorted(
+            zip(candidates, scores),
+            key=lambda x: x[1],
+            reverse=True
+        )
+        candidates = [doc for doc, _ in ranked]
+
+    # Conserver uniquement le meilleur extrait de chaque article.
+    unique = deduplicate_articles(candidates)
+
+    return unique[:k]
 
 
 def citation(doc: Document) -> str:
@@ -110,7 +131,7 @@ def main() -> None:
 
     docs = retrieve(
         args.query,
-        k=candidate_k,
+        k=args.k,
         mode=args.mode,
         rerank=args.rerank,
         law=args.law,
