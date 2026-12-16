@@ -98,3 +98,46 @@ def compare(req: CompareRequest) -> dict:
     if "error" in res:
         raise HTTPException(status_code=404, detail=res["error"])
     return res
+
+
+class SearchRequest(BaseModel):
+    query: str = Field(min_length=1, max_length=2000)
+    law: str | None = None
+    k: int = Field(default=5, ge=1, le=20)
+
+
+@app.post("/search")
+def search_articles(req: SearchRequest) -> list[dict]:
+    from regtrack.search import retrieve, citation
+
+    started = perf_counter()
+    filters = {"status": "en_vigueur"}
+
+    if req.law:
+        filters["law"] = req.law
+
+    docs = retrieve(
+        query=req.query,
+        k=req.k,
+        **filters
+    )
+
+    results = [
+        {
+            "citation": citation(doc),
+            "title": doc.metadata.get("article_title", ""),
+            "law": doc.metadata["law"],
+            "version": doc.metadata["version"],
+            "article": doc.metadata["article"],
+            "url": doc.metadata.get("url", ""),
+            "text": doc.page_content,
+        }
+        for doc in docs
+    ]
+
+    logger.info(
+        "Recherche documentaire : %.2fs",
+        perf_counter() - started
+    )
+
+    return results
