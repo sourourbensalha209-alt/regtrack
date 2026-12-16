@@ -1,0 +1,1626 @@
+{
+  "summary": {
+    "n": 100,
+    "k": 5,
+    "hit@1": 0.89,
+    "hit@3": 0.98,
+    "hit@5": 0.98,
+    "recall@5": 0.9766666666666667,
+    "mrr": 0.9316666666666668
+  },
+  "rows": [
+    {
+      "id": 1,
+      "question": "Quel est le délai de notification d'une violation de données à l'autorité de contrôle ?",
+      "expected": [
+        33
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 33",
+        "RGPD (2016) art. 36",
+        "RGPD (2016) art. 58",
+        "AI Act (2024) art. 30",
+        "RGPD (2016) art. 56"
+      ]
+    },
+    {
+      "id": 2,
+      "question": "Dans quels cas faut-il informer les personnes concernées d'une violation de données ?",
+      "expected": [
+        34
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 34",
+        "RGPD (2016) art. 33",
+        "RGPD (2016) art. 11",
+        "RGPD (2016) art. 14",
+        "RGPD (2016) art. 17"
+      ]
+    },
+    {
+      "id": 3,
+      "question": "Quand une personne peut-elle demander l'effacement de ses données ?",
+      "expected": [
+        17
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 17",
+        "RGPD (2016) art. 13",
+        "RGPD (2016) art. 14",
+        "RGPD (2016) art. 15",
+        "RGPD (2016) art. 19"
+      ]
+    },
+    {
+      "id": 4,
+      "question": "Quelles informations une personne peut-elle obtenir en exerçant son droit d'accès ?",
+      "expected": [
+        15
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 15",
+        "RGPD (2016) art. 13",
+        "AI Act (2024) art. 75",
+        "RGPD (2016) art. 14",
+        "RGPD (2016) art. 58"
+      ]
+    },
+    {
+      "id": 5,
+      "question": "Dans quels cas faut-il désigner un délégué à la protection des données ?",
+      "expected": [
+        37
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 37",
+        "RGPD (2016) art. 35",
+        "RGPD (2016) art. 39",
+        "RGPD (2016) art. 38",
+        "RGPD (2016) art. 30"
+      ]
+    },
+    {
+      "id": 6,
+      "question": "Quand une analyse d'impact relative à la protection des données est-elle obligatoire ?",
+      "expected": [
+        35
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 35",
+        "AI Act (2024) art. 27",
+        "AI Act (2024) art. 26",
+        "RGPD (2016) art. 57",
+        "RGPD (2016) art. 64"
+      ]
+    },
+    {
+      "id": 7,
+      "question": "Quel est le montant maximal des amendes administratives ?",
+      "expected": [
+        83
+      ],
+      "rank": 3,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 100",
+        "AI Act (2024) art. 99",
+        "RGPD (2016) art. 83",
+        "AI Act (2024) art. 101",
+        "AI Act (2024) art. 57"
+      ]
+    },
+    {
+      "id": 8,
+      "question": "Quelles sont les conditions du consentement ?",
+      "expected": [
+        7
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 7",
+        "AI Act (2024) art. 60",
+        "RGPD (2016) art. 83",
+        "AI Act (2024) art. 61",
+        "AI Act (2024) art. 41"
+      ]
+    },
+    {
+      "id": 9,
+      "question": "Quelles sont les bases juridiques qui rendent un traitement licite ?",
+      "expected": [
+        6
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 6",
+        "RGPD (2016) art. 9",
+        "RGPD (2016) art. 23",
+        "RGPD (2016) art. 82",
+        "RGPD (2016) art. 32"
+      ]
+    },
+    {
+      "id": 10,
+      "question": "Quelles sont les règles pour transférer des données personnelles hors de l'Union européenne ?",
+      "expected": [
+        44,
+        45,
+        46
+      ],
+      "rank": 1,
+      "recall": 0.6666666666666666,
+      "retrieved": [
+        "RGPD (2016) art. 46",
+        "RGPD (2016) art. 45",
+        "RGPD (2016) art. 48",
+        "RGPD (2016) art. 49",
+        "RGPD (2016) art. 96"
+      ]
+    },
+    {
+      "id": 11,
+      "question": "Que doit contenir le registre des activités de traitement ?",
+      "expected": [
+        30
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 30",
+        "RGPD (2016) art. 6",
+        "AI Act (2024) art. 10",
+        "RGPD (2016) art. 49",
+        "RGPD (2016) art. 42"
+      ]
+    },
+    {
+      "id": 12,
+      "question": "Une personne peut-elle refuser une décision fondée uniquement sur un traitement automatisé ?",
+      "expected": [
+        22
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 22",
+        "RGPD (2016) art. 47",
+        "RGPD (2016) art. 14",
+        "RGPD (2016) art. 13",
+        "RGPD (2016) art. 35"
+      ]
+    },
+    {
+      "id": 13,
+      "question": "Quelles pratiques d'IA sont interdites ?",
+      "expected": [
+        5
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 5",
+        "AI Act (2024) art. 79",
+        "AI Act (2024) art. 96",
+        "AI Act (2024) art. 50",
+        "AI Act (2024) art. 26"
+      ]
+    },
+    {
+      "id": 14,
+      "question": "Comment un système d'IA est-il classé à haut risque ?",
+      "expected": [
+        6
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 6",
+        "AI Act (2024) art. 80",
+        "AI Act (2024) art. 75",
+        "AI Act (2024) art. 25",
+        "AI Act (2024) art. 9"
+      ]
+    },
+    {
+      "id": 15,
+      "question": "Que doit prévoir le système de gestion des risques d'un système d'IA à haut risque ?",
+      "expected": [
+        9
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 9",
+        "AI Act (2024) art. 16",
+        "AI Act (2024) art. 80",
+        "AI Act (2024) art. 17",
+        "AI Act (2024) art. 14"
+      ]
+    },
+    {
+      "id": 16,
+      "question": "Quelles exigences de gouvernance des données pour l'entraînement des systèmes d'IA à haut risque ?",
+      "expected": [
+        10
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 10",
+        "AI Act (2024) art. 95",
+        "AI Act (2024) art. 26",
+        "AI Act (2024) art. 13",
+        "AI Act (2024) art. 17"
+      ]
+    },
+    {
+      "id": 17,
+      "question": "Quelles sont les obligations des déployeurs de systèmes d'IA à haut risque ?",
+      "expected": [
+        26
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 26",
+        "AI Act (2024) art. 16",
+        "AI Act (2024) art. 13",
+        "AI Act (2024) art. 25",
+        "AI Act (2024) art. 27"
+      ]
+    },
+    {
+      "id": 18,
+      "question": "Quelles sont les obligations des fournisseurs de systèmes d'IA à haut risque ?",
+      "expected": [
+        16
+      ],
+      "rank": 2,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 26",
+        "AI Act (2024) art. 16",
+        "AI Act (2024) art. 55",
+        "AI Act (2024) art. 25",
+        "AI Act (2024) art. 13"
+      ]
+    },
+    {
+      "id": 19,
+      "question": "Quelles exigences de contrôle humain pour les systèmes d'IA à haut risque ?",
+      "expected": [
+        14
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 14",
+        "AI Act (2024) art. 26",
+        "AI Act (2024) art. 75",
+        "AI Act (2024) art. 13",
+        "AI Act (2024) art. 8"
+      ]
+    },
+    {
+      "id": 20,
+      "question": "Quelles sont les obligations de transparence pour les chatbots et les contenus générés par IA ?",
+      "expected": [
+        50
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 50",
+        "AI Act (2024) art. 13",
+        "AI Act (2024) art. 26",
+        "AI Act (2024) art. 99",
+        "AI Act (2024) art. 53"
+      ]
+    },
+    {
+      "id": 21,
+      "question": "Quelles obligations pour les fournisseurs de modèles d'IA à usage général ?",
+      "expected": [
+        53
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 53",
+        "AI Act (2024) art. 55",
+        "AI Act (2024) art. 54",
+        "AI Act (2024) art. 75",
+        "AI Act (2024) art. 92"
+      ]
+    },
+    {
+      "id": 22,
+      "question": "Quelles sont les sanctions prévues en cas de non-respect du règlement sur l'IA ?",
+      "expected": [
+        99
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 99",
+        "AI Act (2024) art. 79",
+        "AI Act (2024) art. 81",
+        "AI Act (2024) art. 101",
+        "AI Act (2024) art. 75"
+      ]
+    },
+    {
+      "id": 23,
+      "question": "Que doit contenir la documentation technique d'un système d'IA à haut risque ?",
+      "expected": [
+        11
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 11",
+        "AI Act (2024) art. 17",
+        "AI Act (2024) art. 8",
+        "AI Act (2024) art. 13",
+        "AI Act (2024) art. 25"
+      ]
+    },
+    {
+      "id": 24,
+      "question": "Quand faut-il réaliser une analyse d'impact sur les droits fondamentaux ?",
+      "expected": [
+        27
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 27",
+        "AI Act (2024) art. 5",
+        "RGPD (2016) art. 35",
+        "AI Act (2024) art. 7",
+        "RGPD (2016) art. 36"
+      ]
+    },
+    {
+      "id": 25,
+      "question": "Quels principes gouvernent le traitement des données personnelles ?",
+      "expected": [
+        5
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 5",
+        "AI Act (2024) art. 10",
+        "RGPD (2016) art. 25",
+        "RGPD (2016) art. 4",
+        "RGPD (2016) art. 85"
+      ]
+    },
+    {
+      "id": 26,
+      "question": "Quel âge est prévu pour le consentement des enfants aux services en ligne ?",
+      "expected": [
+        8
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 8",
+        "AI Act (2024) art. 79",
+        "AI Act (2024) art. 46",
+        "AI Act (2024) art. 74",
+        "RGPD (2016) art. 12"
+      ]
+    },
+    {
+      "id": 27,
+      "question": "Le traitement des données de santé est-il libre ?",
+      "expected": [
+        9
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 9",
+        "RGPD (2016) art. 25",
+        "RGPD (2016) art. 4",
+        "RGPD (2016) art. 35",
+        "RGPD (2016) art. 30"
+      ]
+    },
+    {
+      "id": 28,
+      "question": "Qui peut traiter les données relatives aux condamnations pénales ?",
+      "expected": [
+        10
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 10",
+        "AI Act (2024) art. 59",
+        "RGPD (2016) art. 37",
+        "RGPD (2016) art. 27",
+        "RGPD (2016) art. 6"
+      ]
+    },
+    {
+      "id": 29,
+      "question": "Faut-il identifier une personne uniquement pour respecter le RGPD ?",
+      "expected": [
+        11
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 11",
+        "RGPD (2016) art. 12",
+        "RGPD (2016) art. 4",
+        "RGPD (2016) art. 9",
+        "RGPD (2016) art. 28"
+      ]
+    },
+    {
+      "id": 30,
+      "question": "Dans quel délai répondre à une demande d’exercice des droits ?",
+      "expected": [
+        12
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 12",
+        "AI Act (2024) art. 81",
+        "RGPD (2016) art. 61",
+        "AI Act (2024) art. 77",
+        "AI Act (2024) art. 79"
+      ]
+    },
+    {
+      "id": 31,
+      "question": "Quelles informations fournir lors de la collecte directe ?",
+      "expected": [
+        13
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 13",
+        "RGPD (2016) art. 14",
+        "AI Act (2024) art. 13",
+        "RGPD (2016) art. 4",
+        "RGPD (2016) art. 12"
+      ]
+    },
+    {
+      "id": 32,
+      "question": "Quelles informations donner lorsque les données viennent d’un tiers ?",
+      "expected": [
+        14
+      ],
+      "rank": 2,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 13",
+        "RGPD (2016) art. 14",
+        "RGPD (2016) art. 15",
+        "RGPD (2016) art. 45",
+        "RGPD (2016) art. 49"
+      ]
+    },
+    {
+      "id": 33,
+      "question": "Comment corriger des données inexactes ?",
+      "expected": [
+        16
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 16",
+        "RGPD (2016) art. 17",
+        "RGPD (2016) art. 5",
+        "AI Act (2024) art. 10",
+        "RGPD (2016) art. 47"
+      ]
+    },
+    {
+      "id": 34,
+      "question": "Quand peut-on demander la limitation du traitement ?",
+      "expected": [
+        18
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 18",
+        "RGPD (2016) art. 19",
+        "RGPD (2016) art. 23",
+        "RGPD (2016) art. 36",
+        "RGPD (2016) art. 12"
+      ]
+    },
+    {
+      "id": 35,
+      "question": "Faut-il informer les destinataires d’une rectification ?",
+      "expected": [
+        19
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 19",
+        "RGPD (2016) art. 15",
+        "RGPD (2016) art. 14",
+        "RGPD (2016) art. 12",
+        "AI Act (2024) art. 36"
+      ]
+    },
+    {
+      "id": 36,
+      "question": "Que signifie la portabilité des données ?",
+      "expected": [
+        20
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 20",
+        "RGPD (2016) art. 45",
+        "RGPD (2016) art. 4",
+        "RGPD (2016) art. 13",
+        "RGPD (2016) art. 25"
+      ]
+    },
+    {
+      "id": 37,
+      "question": "Peut-on s’opposer à la prospection directe ?",
+      "expected": [
+        21
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 21",
+        "AI Act (2024) art. 74",
+        "AI Act (2024) art. 26",
+        "AI Act (2024) art. 50",
+        "AI Act (2024) art. 97"
+      ]
+    },
+    {
+      "id": 38,
+      "question": "Les droits des personnes peuvent-ils être limités par la loi ?",
+      "expected": [
+        23
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 23",
+        "RGPD (2016) art. 18",
+        "RGPD (2016) art. 88",
+        "RGPD (2016) art. 1",
+        "AI Act (2024) art. 77"
+      ]
+    },
+    {
+      "id": 39,
+      "question": "Qui doit démontrer la conformité du traitement ?",
+      "expected": [
+        24
+      ],
+      "rank": 3,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 32",
+        "RGPD (2016) art. 42",
+        "RGPD (2016) art. 24",
+        "RGPD (2016) art. 6",
+        "RGPD (2016) art. 7"
+      ]
+    },
+    {
+      "id": 40,
+      "question": "Qu’est-ce que la protection des données dès la conception ?",
+      "expected": [
+        25
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 25",
+        "RGPD (2016) art. 47",
+        "AI Act (2024) art. 59",
+        "RGPD (2016) art. 37",
+        "RGPD (2016) art. 45"
+      ]
+    },
+    {
+      "id": 41,
+      "question": "Comment répartir les obligations entre responsables conjoints ?",
+      "expected": [
+        26
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 26",
+        "RGPD (2016) art. 23",
+        "AI Act (2024) art. 57",
+        "RGPD (2016) art. 17",
+        "RGPD (2016) art. 90"
+      ]
+    },
+    {
+      "id": 42,
+      "question": "Quand désigner un représentant dans l’Union ?",
+      "expected": [
+        27
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 27",
+        "RGPD (2016) art. 4",
+        "RGPD (2016) art. 37",
+        "AI Act (2024) art. 60",
+        "AI Act (2024) art. 92"
+      ]
+    },
+    {
+      "id": 43,
+      "question": "Quelles garanties exiger d’un sous-traitant ?",
+      "expected": [
+        28
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 28",
+        "RGPD (2016) art. 46",
+        "RGPD (2016) art. 42",
+        "RGPD (2016) art. 32",
+        "RGPD (2016) art. 23"
+      ]
+    },
+    {
+      "id": 44,
+      "question": "Un employé peut-il traiter les données sans instruction ?",
+      "expected": [
+        29
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 29",
+        "RGPD (2016) art. 28",
+        "AI Act (2024) art. 26",
+        "AI Act (2024) art. 60",
+        "RGPD (2016) art. 46"
+      ]
+    },
+    {
+      "id": 45,
+      "question": "Faut-il coopérer avec l’autorité de contrôle ?",
+      "expected": [
+        31
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 31",
+        "RGPD (2016) art. 60",
+        "RGPD (2016) art. 51",
+        "RGPD (2016) art. 62",
+        "RGPD (2016) art. 45"
+      ]
+    },
+    {
+      "id": 46,
+      "question": "Quelles mesures de sécurité sont prévues ?",
+      "expected": [
+        32
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 32",
+        "AI Act (2024) art. 14",
+        "AI Act (2024) art. 26",
+        "AI Act (2024) art. 7",
+        "AI Act (2024) art. 59"
+      ]
+    },
+    {
+      "id": 47,
+      "question": "Quand consulter préalablement l’autorité de contrôle ?",
+      "expected": [
+        36
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 36",
+        "RGPD (2016) art. 61",
+        "AI Act (2024) art. 78",
+        "RGPD (2016) art. 39",
+        "RGPD (2016) art. 58"
+      ]
+    },
+    {
+      "id": 48,
+      "question": "Le DPO doit-il recevoir des instructions sur ses missions ?",
+      "expected": [
+        38
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 38",
+        "RGPD (2016) art. 52",
+        "RGPD (2016) art. 39",
+        "RGPD (2016) art. 69",
+        "AI Act (2024) art. 68"
+      ]
+    },
+    {
+      "id": 49,
+      "question": "Quelles missions remplit le DPO ?",
+      "expected": [
+        39
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 39",
+        "RGPD (2016) art. 57",
+        "RGPD (2016) art. 61",
+        "RGPD (2016) art. 62",
+        "RGPD (2016) art. 75"
+      ]
+    },
+    {
+      "id": 50,
+      "question": "À quoi servent les codes de conduite ?",
+      "expected": [
+        40
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 40",
+        "AI Act (2024) art. 95",
+        "RGPD (2016) art. 41",
+        "AI Act (2024) art. 66",
+        "RGPD (2016) art. 57"
+      ]
+    },
+    {
+      "id": 51,
+      "question": "La certification est-elle obligatoire ?",
+      "expected": [
+        42
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 42",
+        "AI Act (2024) art. 45",
+        "RGPD (2016) art. 43",
+        "AI Act (2024) art. 44",
+        "RGPD (2016) art. 58"
+      ]
+    },
+    {
+      "id": 52,
+      "question": "Un transfert vers un pays adéquat exige-t-il une autorisation spécifique ?",
+      "expected": [
+        45
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 45",
+        "RGPD (2016) art. 46",
+        "RGPD (2016) art. 49",
+        "RGPD (2016) art. 28",
+        "RGPD (2016) art. 48"
+      ]
+    },
+    {
+      "id": 53,
+      "question": "Quelles garanties permettent un transfert sans adéquation ?",
+      "expected": [
+        46
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 46",
+        "RGPD (2016) art. 49",
+        "RGPD (2016) art. 40",
+        "RGPD (2016) art. 14",
+        "RGPD (2016) art. 15"
+      ]
+    },
+    {
+      "id": 54,
+      "question": "Que sont les règles d’entreprise contraignantes ?",
+      "expected": [
+        47
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 47",
+        "RGPD (2016) art. 4",
+        "RGPD (2016) art. 57",
+        "RGPD (2016) art. 46",
+        "RGPD (2016) art. 49"
+      ]
+    },
+    {
+      "id": 55,
+      "question": "Quelles dérogations permettent certains transferts ?",
+      "expected": [
+        49
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 49",
+        "RGPD (2016) art. 85",
+        "RGPD (2016) art. 46",
+        "RGPD (2016) art. 45",
+        "RGPD (2016) art. 48"
+      ]
+    },
+    {
+      "id": 56,
+      "question": "Quels pouvoirs possède une autorité de contrôle ?",
+      "expected": [
+        58
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 58",
+        "RGPD (2016) art. 52",
+        "RGPD (2016) art. 62",
+        "RGPD (2016) art. 43",
+        "RGPD (2016) art. 55"
+      ]
+    },
+    {
+      "id": 57,
+      "question": "Peut-on déposer une réclamation auprès d’une autorité ?",
+      "expected": [
+        77
+      ],
+      "rank": 2,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 85",
+        "RGPD (2016) art. 77",
+        "RGPD (2016) art. 79",
+        "RGPD (2016) art. 60",
+        "RGPD (2016) art. 80"
+      ]
+    },
+    {
+      "id": 58,
+      "question": "Peut-on saisir un tribunal contre un responsable du traitement ?",
+      "expected": [
+        79
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 79",
+        "RGPD (2016) art. 81",
+        "RGPD (2016) art. 36",
+        "RGPD (2016) art. 82",
+        "RGPD (2016) art. 28"
+      ]
+    },
+    {
+      "id": 59,
+      "question": "Une victime peut-elle obtenir réparation ?",
+      "expected": [
+        82
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 82",
+        "RGPD (2016) art. 47",
+        "AI Act (2024) art. 76",
+        "AI Act (2024) art. 75",
+        "RGPD (2016) art. 61"
+      ]
+    },
+    {
+      "id": 60,
+      "question": "À quelle date le RGPD est-il applicable ?",
+      "expected": [
+        99
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "RGPD (2016) art. 99",
+        "RGPD (2016) art. 96",
+        "RGPD (2016) art. 94",
+        "RGPD (2016) art. 3",
+        "RGPD (2016) art. 33"
+      ]
+    },
+    {
+      "id": 61,
+      "question": "Quel est l’objet du règlement européen sur l’IA ?",
+      "expected": [
+        1
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 1",
+        "AI Act (2024) art. 100",
+        "AI Act (2024) art. 65",
+        "AI Act (2024) art. 74",
+        "AI Act (2024) art. 108"
+      ]
+    },
+    {
+      "id": 62,
+      "question": "Le règlement IA concerne-t-il les fournisseurs hors UE ?",
+      "expected": [
+        2
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 2",
+        "AI Act (2024) art. 54",
+        "AI Act (2024) art. 22",
+        "AI Act (2024) art. 74",
+        "AI Act (2024) art. 47"
+      ]
+    },
+    {
+      "id": 63,
+      "question": "Comment le règlement définit-il un système d’IA ?",
+      "expected": [
+        3
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 3",
+        "AI Act (2024) art. 75",
+        "AI Act (2024) art. 79",
+        "AI Act (2024) art. 59",
+        "AI Act (2024) art. 17"
+      ]
+    },
+    {
+      "id": 64,
+      "question": "Que doivent faire les organisations pour la maîtrise de l’IA ?",
+      "expected": [
+        4
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 4",
+        "AI Act (2024) art. 40",
+        "AI Act (2024) art. 75",
+        "AI Act (2024) art. 58",
+        "AI Act (2024) art. 95"
+      ]
+    },
+    {
+      "id": 65,
+      "question": "Comment la liste des usages à haut risque peut-elle évoluer ?",
+      "expected": [
+        7
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 7",
+        "AI Act (2024) art. 75",
+        "AI Act (2024) art. 112",
+        "AI Act (2024) art. 52",
+        "AI Act (2024) art. 80"
+      ]
+    },
+    {
+      "id": 66,
+      "question": "Comment respecter les exigences des systèmes à haut risque ?",
+      "expected": [
+        8
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 8",
+        "AI Act (2024) art. 9",
+        "AI Act (2024) art. 17",
+        "AI Act (2024) art. 13",
+        "AI Act (2024) art. 16"
+      ]
+    },
+    {
+      "id": 67,
+      "question": "Les systèmes à haut risque doivent-ils journaliser les événements ?",
+      "expected": [
+        12
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 12",
+        "AI Act (2024) art. 26",
+        "AI Act (2024) art. 9",
+        "AI Act (2024) art. 19",
+        "AI Act (2024) art. 73"
+      ]
+    },
+    {
+      "id": 68,
+      "question": "Quelles informations fournir aux déployeurs ?",
+      "expected": [
+        13
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 13",
+        "AI Act (2024) art. 50",
+        "AI Act (2024) art. 26",
+        "AI Act (2024) art. 9",
+        "AI Act (2024) art. 91"
+      ]
+    },
+    {
+      "id": 69,
+      "question": "Quelles exigences de robustesse s’appliquent ?",
+      "expected": [
+        15
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 15",
+        "AI Act (2024) art. 2",
+        "AI Act (2024) art. 31",
+        "AI Act (2024) art. 17",
+        "AI Act (2024) art. 43"
+      ]
+    },
+    {
+      "id": 70,
+      "question": "Que doit couvrir le système de gestion de la qualité ?",
+      "expected": [
+        17
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 17",
+        "AI Act (2024) art. 63",
+        "AI Act (2024) art. 16",
+        "AI Act (2024) art. 10",
+        "AI Act (2024) art. 43"
+      ]
+    },
+    {
+      "id": 71,
+      "question": "Combien de temps conserver la documentation du fournisseur ?",
+      "expected": [
+        18
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 18",
+        "AI Act (2024) art. 54",
+        "AI Act (2024) art. 23",
+        "AI Act (2024) art. 22",
+        "AI Act (2024) art. 36"
+      ]
+    },
+    {
+      "id": 72,
+      "question": "Combien de temps conserver les journaux sous contrôle du fournisseur ?",
+      "expected": [
+        19
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 19",
+        "AI Act (2024) art. 26",
+        "AI Act (2024) art. 22",
+        "RGPD (2016) art. 36",
+        "AI Act (2024) art. 36"
+      ]
+    },
+    {
+      "id": 73,
+      "question": "Que faire si un système à haut risque est non conforme ?",
+      "expected": [
+        20
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 20",
+        "AI Act (2024) art. 75",
+        "AI Act (2024) art. 24",
+        "AI Act (2024) art. 23",
+        "AI Act (2024) art. 82"
+      ]
+    },
+    {
+      "id": 74,
+      "question": "Le fournisseur doit-il coopérer avec les autorités ?",
+      "expected": [
+        21
+      ],
+      "rank": null,
+      "recall": 0.0,
+      "retrieved": [
+        "AI Act (2024) art. 22",
+        "AI Act (2024) art. 54",
+        "RGPD (2016) art. 31",
+        "AI Act (2024) art. 24",
+        "AI Act (2024) art. 80"
+      ]
+    },
+    {
+      "id": 75,
+      "question": "Un fournisseur hors UE doit-il désigner un mandataire ?",
+      "expected": [
+        22
+      ],
+      "rank": 2,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 54",
+        "AI Act (2024) art. 22",
+        "AI Act (2024) art. 23",
+        "AI Act (2024) art. 49",
+        "AI Act (2024) art. 83"
+      ]
+    },
+    {
+      "id": 76,
+      "question": "Que doit vérifier un importateur avant mise sur le marché ?",
+      "expected": [
+        23
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 23",
+        "AI Act (2024) art. 24",
+        "AI Act (2024) art. 22",
+        "AI Act (2024) art. 54",
+        "AI Act (2024) art. 14"
+      ]
+    },
+    {
+      "id": 77,
+      "question": "Quelles vérifications incombent aux distributeurs ?",
+      "expected": [
+        24
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 24",
+        "AI Act (2024) art. 25",
+        "AI Act (2024) art. 26",
+        "AI Act (2024) art. 99",
+        "AI Act (2024) art. 53"
+      ]
+    },
+    {
+      "id": 78,
+      "question": "Quand un distributeur devient-il fournisseur ?",
+      "expected": [
+        25
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 25",
+        "AI Act (2024) art. 24",
+        "AI Act (2024) art. 3",
+        "AI Act (2024) art. 54",
+        "AI Act (2024) art. 26"
+      ]
+    },
+    {
+      "id": 79,
+      "question": "Qui désigne les autorités notifiantes ?",
+      "expected": [
+        28
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 28",
+        "AI Act (2024) art. 70",
+        "AI Act (2024) art. 38",
+        "AI Act (2024) art. 3",
+        "AI Act (2024) art. 45"
+      ]
+    },
+    {
+      "id": 80,
+      "question": "Quelles exigences concernent les organismes notifiés ?",
+      "expected": [
+        31
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 31",
+        "AI Act (2024) art. 45",
+        "AI Act (2024) art. 32",
+        "AI Act (2024) art. 37",
+        "AI Act (2024) art. 36"
+      ]
+    },
+    {
+      "id": 81,
+      "question": "Quel effet ont les normes harmonisées ?",
+      "expected": [
+        40
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 40",
+        "AI Act (2024) art. 41",
+        "AI Act (2024) art. 55",
+        "AI Act (2024) art. 112",
+        "AI Act (2024) art. 32"
+      ]
+    },
+    {
+      "id": 82,
+      "question": "Quand la Commission peut-elle adopter des spécifications communes ?",
+      "expected": [
+        41
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 41",
+        "AI Act (2024) art. 96",
+        "AI Act (2024) art. 66",
+        "AI Act (2024) art. 50",
+        "AI Act (2024) art. 97"
+      ]
+    },
+    {
+      "id": 83,
+      "question": "Comment évaluer la conformité d’un système à haut risque ?",
+      "expected": [
+        43
+      ],
+      "rank": 2,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 11",
+        "AI Act (2024) art. 43",
+        "AI Act (2024) art. 23",
+        "AI Act (2024) art. 16",
+        "AI Act (2024) art. 31"
+      ]
+    },
+    {
+      "id": 84,
+      "question": "Qui établit la déclaration UE de conformité ?",
+      "expected": [
+        47
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 47",
+        "AI Act (2024) art. 22",
+        "AI Act (2024) art. 23",
+        "AI Act (2024) art. 16",
+        "AI Act (2024) art. 83"
+      ]
+    },
+    {
+      "id": 85,
+      "question": "Quel marquage atteste la conformité ?",
+      "expected": [
+        48
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 48",
+        "AI Act (2024) art. 47",
+        "AI Act (2024) art. 23",
+        "AI Act (2024) art. 29",
+        "AI Act (2024) art. 3"
+      ]
+    },
+    {
+      "id": 86,
+      "question": "Quand enregistrer certains systèmes à haut risque ?",
+      "expected": [
+        49
+      ],
+      "rank": 2,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 12",
+        "AI Act (2024) art. 49",
+        "AI Act (2024) art. 6",
+        "AI Act (2024) art. 26",
+        "AI Act (2024) art. 9"
+      ]
+    },
+    {
+      "id": 87,
+      "question": "Quand un modèle général présente-t-il un risque systémique ?",
+      "expected": [
+        51
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 51",
+        "AI Act (2024) art. 52",
+        "AI Act (2024) art. 55",
+        "AI Act (2024) art. 90",
+        "AI Act (2024) art. 54"
+      ]
+    },
+    {
+      "id": 88,
+      "question": "Que doit faire un fournisseur dont le modèle atteint le seuil systémique ?",
+      "expected": [
+        52
+      ],
+      "rank": 2,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 55",
+        "AI Act (2024) art. 52",
+        "AI Act (2024) art. 93",
+        "AI Act (2024) art. 92",
+        "AI Act (2024) art. 53"
+      ]
+    },
+    {
+      "id": 89,
+      "question": "Les fournisseurs de modèles généraux hors UE doivent-ils avoir un mandataire ?",
+      "expected": [
+        54
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 54",
+        "AI Act (2024) art. 22",
+        "AI Act (2024) art. 3",
+        "AI Act (2024) art. 55",
+        "AI Act (2024) art. 53"
+      ]
+    },
+    {
+      "id": 90,
+      "question": "Quelles obligations supplémentaires pour les modèles à risque systémique ?",
+      "expected": [
+        55
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 55",
+        "AI Act (2024) art. 56",
+        "AI Act (2024) art. 53",
+        "AI Act (2024) art. 92",
+        "AI Act (2024) art. 51"
+      ]
+    },
+    {
+      "id": 91,
+      "question": "À quoi servent les codes de bonne pratique pour les modèles généraux ?",
+      "expected": [
+        56
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 56",
+        "AI Act (2024) art. 53",
+        "AI Act (2024) art. 55",
+        "AI Act (2024) art. 101",
+        "AI Act (2024) art. 89"
+      ]
+    },
+    {
+      "id": 92,
+      "question": "Les États doivent-ils établir des bacs à sable réglementaires ?",
+      "expected": [
+        57
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 57",
+        "AI Act (2024) art. 62",
+        "AI Act (2024) art. 58",
+        "AI Act (2024) art. 66",
+        "AI Act (2024) art. 60"
+      ]
+    },
+    {
+      "id": 93,
+      "question": "Peut-on tester un système à haut risque en conditions réelles hors bac à sable ?",
+      "expected": [
+        60
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 60",
+        "AI Act (2024) art. 61",
+        "AI Act (2024) art. 76",
+        "AI Act (2024) art. 9",
+        "AI Act (2024) art. 57"
+      ]
+    },
+    {
+      "id": 94,
+      "question": "Le consentement est-il requis pour les essais en conditions réelles ?",
+      "expected": [
+        61
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 61",
+        "AI Act (2024) art. 60",
+        "AI Act (2024) art. 76",
+        "AI Act (2024) art. 3",
+        "AI Act (2024) art. 57"
+      ]
+    },
+    {
+      "id": 95,
+      "question": "Quelles autorités nationales faut-il désigner ?",
+      "expected": [
+        70
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 70",
+        "AI Act (2024) art. 66",
+        "AI Act (2024) art. 36",
+        "RGPD (2016) art. 53",
+        "RGPD (2016) art. 51"
+      ]
+    },
+    {
+      "id": 96,
+      "question": "Que doit prévoir le suivi après commercialisation ?",
+      "expected": [
+        72
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 72",
+        "AI Act (2024) art. 9",
+        "AI Act (2024) art. 23",
+        "AI Act (2024) art. 22",
+        "AI Act (2024) art. 73"
+      ]
+    },
+    {
+      "id": 97,
+      "question": "Les incidents graves doivent-ils être signalés ?",
+      "expected": [
+        73
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 73",
+        "AI Act (2024) art. 60",
+        "AI Act (2024) art. 26",
+        "AI Act (2024) art. 3",
+        "AI Act (2024) art. 7"
+      ]
+    },
+    {
+      "id": 98,
+      "question": "Peut-on déposer une plainte pour violation du règlement IA ?",
+      "expected": [
+        85
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 85",
+        "AI Act (2024) art. 100",
+        "AI Act (2024) art. 89",
+        "AI Act (2024) art. 101",
+        "AI Act (2024) art. 26"
+      ]
+    },
+    {
+      "id": 99,
+      "question": "Existe-t-il un droit à une explication des décisions individuelles ?",
+      "expected": [
+        86
+      ],
+      "rank": 1,
+      "recall": 1.0,
+      "retrieved": [
+        "AI Act (2024) art. 86",
+        "RGPD (2016) art. 22",
+        "RGPD (2016) art. 18",
+        "RGPD (2016) art. 14",
+        "RGPD (2016) art. 17"
+      ]
+    },
+    {
+      "id": 100,
+      "question": "Quand le règlement IA devient-il généralement applicable ?",
+      "expected": [
+        113
+      ],
+      "rank": null,
+      "recall": 0.0,
+      "retrieved": [
+        "AI Act (2024) art. 111",
+        "AI Act (2024) art. 79",
+        "AI Act (2024) art. 80",
+        "AI Act (2024) art. 2",
+        "AI Act (2024) art. 94"
+      ]
+    }
+  ],
+  "case": "C",
+  "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "max_chunk_chars": 2000,
+  "overlap": 150,
+  "collection": "regtrack_exp_c",
+  "chunks": 522,
+  "indexing_seconds": 104.63120639999943,
+  "retrieval_total_seconds": 749.1739469999993,
+  "mean_seconds_including_cold_start": 7.4917394699999935,
+  "questions_sha256": "c30d144e5b5cd2a10faf87c6a703eb3fccaf88c29df97073708fe8db3c3325f0",
+  "reranker": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+}
