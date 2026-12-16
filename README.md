@@ -1,102 +1,95 @@
-# RegTrack
+# RegTrack — Assistant réglementaire européen
 
-**Assistant intelligent pour interroger des textes réglementaires européens (RGPD, AI Act), avec citations d'articles et suivi des versions.**
+Projet AI Engineering · M. Nadjib Bendaoud · Groupe : à renseigner.
 
-Projet de fin de cours – AI Engineering (ING-5-J-SDIA) – Enseignant : M. Nadjib Bendaoud
+RegTrack recherche des articles du RGPD et de l’AI Act, génère des réponses sourcées et compare la proposition de 2021 au règlement de 2024. Ce n’est pas un avis juridique. Le corpus est historique, non consolidé ; les dates d’application doivent être vérifiées.
 
-Groupe : _[noms des membres]_
+## Démarrage Windows (PowerShell)
 
-> ⚠️ RegTrack est un outil d'aide à la lecture. Ses réponses ne constituent pas un avis juridique.
+Dans le dossier extrait `regtrack` :
 
----
-
-## Le problème
-
-Les textes réglementaires sont longs, techniques et changent dans le temps. Trouver le bon article, comprendre ce qu'il dit et savoir quelle version s'applique prend du temps et mène facilement à des erreurs.
-
-## La solution
-
-On pose une question en langage naturel. RegTrack :
-1. retrouve les articles pertinents (recherche hybride dense + BM25, puis reranking) ;
-2. rédige une réponse **uniquement à partir de ces articles** ;
-3. **cite la source exacte** (ex. « RGPD, art. 33 ») ;
-4. peut **comparer deux versions** d'un même article (proposition 2021 vs texte final 2024 de l'AI Act).
-
-## Corpus
-
-| Texte | Version | Statut | CELEX |
-|---|---|---|---|
-| RGPD – Règlement (UE) 2016/679 | 2016 | en vigueur | 32016R0679 |
-| AI Act – Règlement (UE) 2024/1689 | 2024 | en vigueur | 32024R1689 |
-| AI Act – Proposition de la Commission | 2021-proposition | proposition | 52021PC0206 |
-
-Source : [EUR-Lex](https://eur-lex.europa.eu), versions françaises.
-
-## Installation
-
-```bash
-git clone <url-du-depot> && cd regtrack
+```powershell
 python -m venv .venv
-.venv\Scripts\activate            # Linux/macOS : source .venv/bin/activate
-pip install -r requirements-lock.txt
-cp .env.example .env              # renseigner GROQ_API_KEY
-docker compose up -d              # Qdrant 1.15.1 sur le port 6333
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+Copy-Item .env.example .env
+notepad .env
 ```
 
-## Utilisation
+Renseigner une nouvelle clé Groq dans `.env`. Ne jamais la publier. Puis :
 
-```bash
-python -m regtrack.ingest            # découpe les HTML de data/raw/ (ajouter --download pour EUR-Lex)
-python -m regtrack.index --recreate  # indexation hybride dense + BM25 dans Qdrant
-python -m regtrack.agent "Quel est le délai de notification d'une violation de données ?"
-python -m regtrack.mcp_server        # serveur MCP (stdio), 5 outils
-uvicorn regtrack.api:app --reload    # API + interface web
+```powershell
+docker compose up -d qdrant
+python -m regtrack.ingest
+python -m regtrack.index --recreate
+python -m pytest -q
+uvicorn regtrack.api:app --host 127.0.0.1 --port 8000
 ```
 
-> EUR-Lex bloque parfois le téléchargement automatique (HTTP 202). Enregistrez alors les pages
-> à la main dans `data/raw/` (voir le message affiché par `ingest`).
+Ouvrir http://127.0.0.1:8000 ; documentation API : http://127.0.0.1:8000/docs. Le premier téléchargement des modèles nécessite Internet et peut prendre plusieurs minutes. `--recreate` supprime uniquement la collection configurée : utiliser une collection dédiée. Sans Docker, définir `QDRANT_PATH=qdrant_local` dans `.env` et ne pas lancer plusieurs processus simultanément.
 
 ## Architecture
 
-Question → agent LangGraph (`understand` → `answer` | `compare` → `finalize`) →
-RAG hybride (dense + BM25 → reranking cross-encoder) ou comparaison de versions →
-réponse avec citations + avertissement.
-
-Outils MCP : `list_corpus`, `search_articles`, `get_article`,
-`compare_article_versions`, `fetch_official_text`.
-
-## Évaluation (une commande)
-
-```bash
-python -m regtrack.benchmark            # récupération : Hit@k, MRR
-python -m regtrack.eval_generation      # fidélité, pertinence, exactitude des citations
+```mermaid
+flowchart TD
+ UI[Interface HTML] --> API[FastAPI]
+ API --> G[LangGraph: routage]
+ G --> R[Recherche dense + BM25 + reranking]
+ R --> Q[(Qdrant)]
+ R --> L[Groq: réponse citée]
+ G --> C[Comparaison des versions]
+ C --> Q
+ C --> L
+ G -. option MCP .-> M[Serveur MCP stdio]
+ M --> C
+ M --> R
+ M --> E[EUR-Lex]
+ L --> V[Contrôle des citations]
+ V --> UI
 ```
 
-| Métrique | Résultat |
-|---|---|
-| Questions | 24 (objectif : 100) |
-| Hit@1 / Hit@3 / Hit@5 | 75 % / 100 % / 100 % |
-| MRR | 0,875 |
-| Comparaison AI Act | 6/6 articles retrouvés |
-| Fidélité | 86 % |
-| Pertinence | 84,3 % |
-| Exactitude des citations | 87,1 % |
+## Corpus
 
-> Note : l'évaluation de génération a rencontré des limitations de débit
-> Groq (HTTP 429). Les scores de fidélité et de pertinence sont calculés
-> sur les évaluations du juge effectivement réussies ; leur effectif peut
-> être inférieur à 24. L'exactitude des citations est évaluée sur les 24 questions.
+| Loi | Version | CELEX | Articles |
+|---|---|---|---:|
+| RGPD | 2016 | 32016R0679 | 99 |
+| AI Act | 2024 | 32024R1689 | 113 |
+| AI Act | 2021-proposition | 52021PC0206 | 85 |
 
-## Limites
+Les trois HTML fournis sont inclus. Ingestion vérifiée : 297 articles, 666 chunks. `python -m regtrack.ingest --download` tente de récupérer les textes sur EUR-Lex ; si le site bloque, conserver les HTML locaux. Les annexes et considérants ne sont pas indexés.
 
-- Corpus limité à 3 textes en français.
-- Comparaison de versions uniquement pour l'AI Act (2021 vs 2024) ; les renumérotations
-  d'articles font retomber sur une recherche classique.
-- Hit@1 à 75 % : le reranking ne place pas toujours le bon article en tête.
-- Outil d'aide à la lecture, pas un avis juridique.
+## Démonstration
 
-## Tests
-
-```bash
-pytest -q
+```powershell
+python -m regtrack.agent "Quel est le délai de notification d'une violation de données ?"
+python -m regtrack.versions "AI Act" 5 2021-proposition 2024
+python -m regtrack.versions "AI Act" 52 2021-proposition 2024 --article-new 50 --no-summary
+python scripts/mcp_client_demo.py
 ```
+
+Pour faire passer les comparaisons LangGraph par le serveur MCP réel, utiliser Qdrant serveur (pas embarqué) puis `$env:REGTRACK_USE_MCP="1"` avant de lancer l'API. Le serveur expose cinq outils : liste du corpus, recherche, lecture d'article, comparaison, téléchargement officiel.
+
+## Évaluation reproductible
+
+```powershell
+python -m regtrack.evaluate --limit 5 --retrieval-only
+python -m regtrack.evaluate
+```
+
+La seconde commande compare dense, sparse, hybride sans reranking et hybride avec reranking, calcule Hit@k, Recall@k et MRR, évalue fidélité, pertinence et citations avec un juge LLM et met à jour ce README. Les 100 questions et références sont des propositions à valider manuellement par le groupe (`annotation_status`). Les résultats historiques sont archivés et ne constituent pas les scores de cette version. Aucun nouveau score RAG n'a été mesuré ici.
+
+Pour une étude de découpage/embeddings, utiliser une collection distincte, changer `MAX_CHUNK_CHARS` ou `EMBEDDING_MODEL` dans `.env`, relancer ingestion/indexation puis évaluation ; archiver les résultats de chaque configuration. Ne pas mélanger les vecteurs de modèles différents. Le juge Groq est une alternative à Ragas/DeepEval, pas une exécution de ces bibliothèques.
+
+## Docker intégral (option)
+
+Après configuration `.env` : `docker compose --profile full up -d --build`, puis `docker compose exec app python -m regtrack.ingest` et `docker compose exec app python -m regtrack.index --recreate`. Cette voie n'a pas été exécutée ici.
+
+## Validation et limites
+
+15 tests locaux passés (ingestion, utilitaires, corpus, API avec agent simulé). Les tests LangGraph/MCP, l'indexation réelle, le benchmark et le navigateur restent à valider dans l'environnement cible. Le fichier requirements-lock.txt d'origine est conservé à titre historique ; requirements.txt est la configuration d'installation proposée, non verrouillée après résolution. Les citations numériques sont contrôlées syntaxiquement, pas une preuve de fidélité sémantique. La comparaison lexicale ne détecte pas toutes les reformulations ; les articles renumérotés doivent être choisis explicitement. Les données de référence nécessitent une relecture humaine. L'application est destinée à une démonstration locale, sans authentification ni garantie de disponibilité.
+
+Voir `docs/RAPPORT_TECHNIQUE.md` et `docs/SOUTENANCE.md`.
+
+## Validation finale
+
+Voir [VALIDATION_FINALE.md](docs/VALIDATION_FINALE.md). Pour une installation existante, conserver .env et le stockage Qdrant ; ne pas remplacer le conteneur sans vérifier sa version et sauvegarder les données. Les versions épinglées sont proposées par le résolveur Windows, à confirmer par pip check et test réel.

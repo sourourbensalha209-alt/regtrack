@@ -1,26 +1,1104 @@
 [
-  {"id": 1, "question": "Quel est le délai de notification d'une violation de données à l'autorité de contrôle ?", "law": "RGPD", "version": "2016", "expected": [33]},
-  {"id": 2, "question": "Dans quels cas faut-il informer les personnes concernées d'une violation de données ?", "law": "RGPD", "version": "2016", "expected": [34]},
-  {"id": 3, "question": "Quand une personne peut-elle demander l'effacement de ses données ?", "law": "RGPD", "version": "2016", "expected": [17]},
-  {"id": 4, "question": "Quelles informations une personne peut-elle obtenir en exerçant son droit d'accès ?", "law": "RGPD", "version": "2016", "expected": [15]},
-  {"id": 5, "question": "Dans quels cas faut-il désigner un délégué à la protection des données ?", "law": "RGPD", "version": "2016", "expected": [37]},
-  {"id": 6, "question": "Quand une analyse d'impact relative à la protection des données est-elle obligatoire ?", "law": "RGPD", "version": "2016", "expected": [35]},
-  {"id": 7, "question": "Quel est le montant maximal des amendes administratives ?", "law": "RGPD", "version": "2016", "expected": [83]},
-  {"id": 8, "question": "Quelles sont les conditions du consentement ?", "law": "RGPD", "version": "2016", "expected": [7]},
-  {"id": 9, "question": "Quelles sont les bases juridiques qui rendent un traitement licite ?", "law": "RGPD", "version": "2016", "expected": [6]},
-  {"id": 10, "question": "Quelles sont les règles pour transférer des données personnelles hors de l'Union européenne ?", "law": "RGPD", "version": "2016", "expected": [44, 45, 46]},
-  {"id": 11, "question": "Que doit contenir le registre des activités de traitement ?", "law": "RGPD", "version": "2016", "expected": [30]},
-  {"id": 12, "question": "Une personne peut-elle refuser une décision fondée uniquement sur un traitement automatisé ?", "law": "RGPD", "version": "2016", "expected": [22]},
-  {"id": 13, "question": "Quelles pratiques d'IA sont interdites ?", "law": "AI Act", "version": "2024", "expected": [5]},
-  {"id": 14, "question": "Comment un système d'IA est-il classé à haut risque ?", "law": "AI Act", "version": "2024", "expected": [6]},
-  {"id": 15, "question": "Que doit prévoir le système de gestion des risques d'un système d'IA à haut risque ?", "law": "AI Act", "version": "2024", "expected": [9]},
-  {"id": 16, "question": "Quelles exigences de gouvernance des données pour l'entraînement des systèmes d'IA à haut risque ?", "law": "AI Act", "version": "2024", "expected": [10]},
-  {"id": 17, "question": "Quelles sont les obligations des déployeurs de systèmes d'IA à haut risque ?", "law": "AI Act", "version": "2024", "expected": [26]},
-  {"id": 18, "question": "Quelles sont les obligations des fournisseurs de systèmes d'IA à haut risque ?", "law": "AI Act", "version": "2024", "expected": [16]},
-  {"id": 19, "question": "Quelles exigences de contrôle humain pour les systèmes d'IA à haut risque ?", "law": "AI Act", "version": "2024", "expected": [14]},
-  {"id": 20, "question": "Quelles sont les obligations de transparence pour les chatbots et les contenus générés par IA ?", "law": "AI Act", "version": "2024", "expected": [50]},
-  {"id": 21, "question": "Quelles obligations pour les fournisseurs de modèles d'IA à usage général ?", "law": "AI Act", "version": "2024", "expected": [53]},
-  {"id": 22, "question": "Quelles sont les sanctions prévues en cas de non-respect du règlement sur l'IA ?", "law": "AI Act", "version": "2024", "expected": [99]},
-  {"id": 23, "question": "Que doit contenir la documentation technique d'un système d'IA à haut risque ?", "law": "AI Act", "version": "2024", "expected": [11]},
-  {"id": 24, "question": "Quand faut-il réaliser une analyse d'impact sur les droits fondamentaux ?", "law": "AI Act", "version": "2024", "expected": [27]}
+  {
+    "id": 1,
+    "question": "Quel est le délai de notification d'une violation de données à l'autorité de contrôle ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      33
+    ],
+    "reference_answer": "72 heures si possible après en avoir pris connaissance, sauf risque improbable.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 2,
+    "question": "Dans quels cas faut-il informer les personnes concernées d'une violation de données ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      34
+    ],
+    "reference_answer": "En cas de risque élevé, sans retard injustifié, sous réserve des exceptions.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 3,
+    "question": "Quand une personne peut-elle demander l'effacement de ses données ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      17
+    ],
+    "reference_answer": "Notamment si les données ne sont plus nécessaires ou si le consentement est retiré sans autre fondement.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 4,
+    "question": "Quelles informations une personne peut-elle obtenir en exerçant son droit d'accès ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      15
+    ],
+    "reference_answer": "Confirmation du traitement, accès aux données et informations sur finalités, catégories, destinataires et durée.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 5,
+    "question": "Dans quels cas faut-il désigner un délégué à la protection des données ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      37
+    ],
+    "reference_answer": "Notamment autorité publique ou suivi régulier et systématique à grande échelle ou traitement à grande échelle de données sensibles.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 6,
+    "question": "Quand une analyse d'impact relative à la protection des données est-elle obligatoire ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      35
+    ],
+    "reference_answer": "Avant un traitement susceptible d’engendrer un risque élevé.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 7,
+    "question": "Quel est le montant maximal des amendes administratives ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      83
+    ],
+    "reference_answer": "Jusqu’à 20 millions EUR ou 4 % du chiffre d’affaires annuel mondial selon les violations.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 8,
+    "question": "Quelles sont les conditions du consentement ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      7
+    ],
+    "reference_answer": "Consentement démontrable, libre et retirable aussi facilement que donné.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 9,
+    "question": "Quelles sont les bases juridiques qui rendent un traitement licite ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      6
+    ],
+    "reference_answer": "Consentement, contrat, obligation légale, intérêts vitaux, mission publique ou intérêt légitime sous conditions.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 10,
+    "question": "Quelles sont les règles pour transférer des données personnelles hors de l'Union européenne ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      44,
+      45,
+      46
+    ],
+    "reference_answer": "Respect du chapitre V, décision d’adéquation ou garanties appropriées notamment.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 11,
+    "question": "Que doit contenir le registre des activités de traitement ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      30
+    ],
+    "reference_answer": "Finalités, catégories, destinataires, transferts et si possible délais et mesures de sécurité.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 12,
+    "question": "Une personne peut-elle refuser une décision fondée uniquement sur un traitement automatisé ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      22
+    ],
+    "reference_answer": "Droit de ne pas faire l’objet d’une telle décision produisant des effets juridiques ou similaires, sous exceptions.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 13,
+    "question": "Quelles pratiques d'IA sont interdites ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      5
+    ],
+    "reference_answer": "Notamment manipulation préjudiciable, exploitation de vulnérabilités et notation sociale selon les conditions de l’article.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 14,
+    "question": "Comment un système d'IA est-il classé à haut risque ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      6
+    ],
+    "reference_answer": "Produits de l’annexe I soumis à évaluation tierce ou usages de l’annexe III sous conditions.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 15,
+    "question": "Que doit prévoir le système de gestion des risques d'un système d'IA à haut risque ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      9
+    ],
+    "reference_answer": "Processus continu et itératif sur le cycle de vie, identification et réduction des risques.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 16,
+    "question": "Quelles exigences de gouvernance des données pour l'entraînement des systèmes d'IA à haut risque ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      10
+    ],
+    "reference_answer": "Jeux de données soumis à des pratiques de gouvernance et de gestion adaptées.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 17,
+    "question": "Quelles sont les obligations des déployeurs de systèmes d'IA à haut risque ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      26
+    ],
+    "reference_answer": "Utiliser selon les instructions, assurer le contrôle humain et surveiller le fonctionnement notamment.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 18,
+    "question": "Quelles sont les obligations des fournisseurs de systèmes d'IA à haut risque ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      16
+    ],
+    "reference_answer": "Assurer la conformité, documentation, système qualité et évaluation de conformité notamment.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 19,
+    "question": "Quelles exigences de contrôle humain pour les systèmes d'IA à haut risque ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      14
+    ],
+    "reference_answer": "Permettre une supervision effective par des personnes physiques.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 20,
+    "question": "Quelles sont les obligations de transparence pour les chatbots et les contenus générés par IA ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      50
+    ],
+    "reference_answer": "Informer les personnes de l’interaction avec une IA sauf évidence et prévoir des obligations de marquage ou divulgation selon le contenu.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 21,
+    "question": "Quelles obligations pour les fournisseurs de modèles d'IA à usage général ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      53
+    ],
+    "reference_answer": "Documentation technique, informations aux fournisseurs en aval, politique de droit d’auteur et résumé des données d’entraînement.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 22,
+    "question": "Quelles sont les sanctions prévues en cas de non-respect du règlement sur l'IA ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      99
+    ],
+    "reference_answer": "Sanctions proportionnées, notamment jusqu’à 35 millions EUR ou 7 % pour les pratiques interdites, selon les règles applicables.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 23,
+    "question": "Que doit contenir la documentation technique d'un système d'IA à haut risque ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      11
+    ],
+    "reference_answer": "Documentation établie avant mise sur le marché ou service, tenue à jour, démontrant la conformité.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 24,
+    "question": "Quand faut-il réaliser une analyse d'impact sur les droits fondamentaux ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      27
+    ],
+    "reference_answer": "Avant déploiement pour les catégories de déployeurs et systèmes visés, sous exceptions.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 25,
+    "question": "Quels principes gouvernent le traitement des données personnelles ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      5
+    ],
+    "reference_answer": "Licéité, loyauté, transparence, limitation des finalités, minimisation, exactitude, conservation limitée, intégrité et confidentialité.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 26,
+    "question": "Quel âge est prévu pour le consentement des enfants aux services en ligne ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      8
+    ],
+    "reference_answer": "16 ans par défaut, les États peuvent abaisser le seuil à 13 ans minimum.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 27,
+    "question": "Le traitement des données de santé est-il libre ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      9
+    ],
+    "reference_answer": "Il est en principe interdit sauf exceptions prévues.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 28,
+    "question": "Qui peut traiter les données relatives aux condamnations pénales ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      10
+    ],
+    "reference_answer": "Sous contrôle de l’autorité publique ou si le droit autorise le traitement avec garanties.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 29,
+    "question": "Faut-il identifier une personne uniquement pour respecter le RGPD ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      11
+    ],
+    "reference_answer": "Non si les finalités ne nécessitent pas ou plus son identification.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 30,
+    "question": "Dans quel délai répondre à une demande d’exercice des droits ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      12
+    ],
+    "reference_answer": "Un mois, prolongeable de deux mois sous conditions.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 31,
+    "question": "Quelles informations fournir lors de la collecte directe ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      13
+    ],
+    "reference_answer": "Identité du responsable, finalités, base juridique, destinataires et droits notamment.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 32,
+    "question": "Quelles informations donner lorsque les données viennent d’un tiers ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      14
+    ],
+    "reference_answer": "Informations sur le traitement et source des données notamment, sous exceptions.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 33,
+    "question": "Comment corriger des données inexactes ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      16
+    ],
+    "reference_answer": "La personne peut obtenir leur rectification dans les meilleurs délais.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 34,
+    "question": "Quand peut-on demander la limitation du traitement ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      18
+    ],
+    "reference_answer": "Notamment contestation de l’exactitude, traitement illicite ou besoin pour des droits en justice.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 35,
+    "question": "Faut-il informer les destinataires d’une rectification ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      19
+    ],
+    "reference_answer": "Oui sauf impossibilité ou efforts disproportionnés.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 36,
+    "question": "Que signifie la portabilité des données ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      20
+    ],
+    "reference_answer": "Recevoir les données fournies dans un format structuré et les transmettre sous conditions.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 37,
+    "question": "Peut-on s’opposer à la prospection directe ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      21
+    ],
+    "reference_answer": "Oui à tout moment, les données ne sont alors plus traitées à cette fin.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 38,
+    "question": "Les droits des personnes peuvent-ils être limités par la loi ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      23
+    ],
+    "reference_answer": "Oui par mesure législative nécessaire et proportionnée respectant l’essence des droits.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 39,
+    "question": "Qui doit démontrer la conformité du traitement ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      24
+    ],
+    "reference_answer": "Le responsable du traitement met en œuvre et révise les mesures appropriées.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 40,
+    "question": "Qu’est-ce que la protection des données dès la conception ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      25
+    ],
+    "reference_answer": "Intégrer des garanties et appliquer par défaut la minimisation des données.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 41,
+    "question": "Comment répartir les obligations entre responsables conjoints ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      26
+    ],
+    "reference_answer": "Déterminer leurs obligations respectives de manière transparente par accord.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 42,
+    "question": "Quand désigner un représentant dans l’Union ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      27
+    ],
+    "reference_answer": "Pour les responsables ou sous-traitants visés à l’article 3 paragraphe 2, sous exceptions.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 43,
+    "question": "Quelles garanties exiger d’un sous-traitant ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      28
+    ],
+    "reference_answer": "Garanties suffisantes et contrat définissant le traitement et les obligations.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 44,
+    "question": "Un employé peut-il traiter les données sans instruction ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      29
+    ],
+    "reference_answer": "Non sauf obligation du droit de l’Union ou national.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 45,
+    "question": "Faut-il coopérer avec l’autorité de contrôle ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      31
+    ],
+    "reference_answer": "Oui sur demande dans l’exécution de ses missions.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 46,
+    "question": "Quelles mesures de sécurité sont prévues ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      32
+    ],
+    "reference_answer": "Mesures adaptées au risque, notamment chiffrement, résilience et tests selon les besoins.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 47,
+    "question": "Quand consulter préalablement l’autorité de contrôle ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      36
+    ],
+    "reference_answer": "Lorsque l’analyse d’impact indique un risque élevé en l’absence de mesures d’atténuation.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 48,
+    "question": "Le DPO doit-il recevoir des instructions sur ses missions ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      38
+    ],
+    "reference_answer": "Non, il doit pouvoir exercer ses missions indépendamment.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 49,
+    "question": "Quelles missions remplit le DPO ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      39
+    ],
+    "reference_answer": "Informer, conseiller, contrôler la conformité et coopérer avec l’autorité notamment.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 50,
+    "question": "À quoi servent les codes de conduite ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      40
+    ],
+    "reference_answer": "À contribuer à la bonne application du règlement selon les secteurs.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 51,
+    "question": "La certification est-elle obligatoire ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      42
+    ],
+    "reference_answer": "Elle est volontaire et ne réduit pas la responsabilité.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 52,
+    "question": "Un transfert vers un pays adéquat exige-t-il une autorisation spécifique ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      45
+    ],
+    "reference_answer": "Non si une décision d’adéquation applicable existe.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 53,
+    "question": "Quelles garanties permettent un transfert sans adéquation ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      46
+    ],
+    "reference_answer": "Notamment clauses types, règles contraignantes ou instruments juridiquement contraignants.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 54,
+    "question": "Que sont les règles d’entreprise contraignantes ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      47
+    ],
+    "reference_answer": "Règles approuvées encadrant les transferts au sein d’un groupe.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 55,
+    "question": "Quelles dérogations permettent certains transferts ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      49
+    ],
+    "reference_answer": "Notamment consentement explicite informé des risques ou nécessité contractuelle sous conditions.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 56,
+    "question": "Quels pouvoirs possède une autorité de contrôle ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      58
+    ],
+    "reference_answer": "Pouvoirs d’enquête, correcteurs, d’autorisation et consultatifs.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 57,
+    "question": "Peut-on déposer une réclamation auprès d’une autorité ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      77
+    ],
+    "reference_answer": "Oui notamment dans l’État de résidence, de travail ou du lieu de violation présumée.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 58,
+    "question": "Peut-on saisir un tribunal contre un responsable du traitement ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      79
+    ],
+    "reference_answer": "Oui en cas de violation des droits résultant du règlement.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 59,
+    "question": "Une victime peut-elle obtenir réparation ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      82
+    ],
+    "reference_answer": "Oui pour un dommage matériel ou moral causé par une violation.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 60,
+    "question": "À quelle date le RGPD est-il applicable ?",
+    "law": "RGPD",
+    "version": "2016",
+    "expected": [
+      99
+    ],
+    "reference_answer": "25 mai 2018.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 61,
+    "question": "Quel est l’objet du règlement européen sur l’IA ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      1
+    ],
+    "reference_answer": "Améliorer le marché intérieur et promouvoir une IA digne de confiance tout en protégeant santé, sécurité et droits fondamentaux.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 62,
+    "question": "Le règlement IA concerne-t-il les fournisseurs hors UE ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      2
+    ],
+    "reference_answer": "Oui notamment lorsqu’ils mettent des systèmes ou modèles sur le marché de l’Union.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 63,
+    "question": "Comment le règlement définit-il un système d’IA ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      3
+    ],
+    "reference_answer": "Système automatisé conçu pour fonctionner à différents niveaux d’autonomie et inférer des sorties à partir d’entrées.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 64,
+    "question": "Que doivent faire les organisations pour la maîtrise de l’IA ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      4
+    ],
+    "reference_answer": "Prendre des mesures pour assurer un niveau suffisant de maîtrise de l’IA du personnel concerné.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 65,
+    "question": "Comment la liste des usages à haut risque peut-elle évoluer ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      7
+    ],
+    "reference_answer": "La Commission peut modifier l’annexe III par actes délégués sous conditions.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 66,
+    "question": "Comment respecter les exigences des systèmes à haut risque ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      8
+    ],
+    "reference_answer": "Tenir compte de la destination et du système de gestion des risques.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 67,
+    "question": "Les systèmes à haut risque doivent-ils journaliser les événements ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      12
+    ],
+    "reference_answer": "Ils doivent permettre l’enregistrement automatique des événements pendant leur durée de vie.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 68,
+    "question": "Quelles informations fournir aux déployeurs ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      13
+    ],
+    "reference_answer": "Instructions d’utilisation claires, pertinentes et accessibles, notamment capacités et limites.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 69,
+    "question": "Quelles exigences de robustesse s’appliquent ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      15
+    ],
+    "reference_answer": "Niveau approprié d’exactitude, robustesse et cybersécurité pendant le cycle de vie.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 70,
+    "question": "Que doit couvrir le système de gestion de la qualité ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      17
+    ],
+    "reference_answer": "Stratégie de conformité, procédures de conception, tests, données et suivi notamment.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 71,
+    "question": "Combien de temps conserver la documentation du fournisseur ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      18
+    ],
+    "reference_answer": "Dix ans après mise sur le marché ou mise en service pour les documents visés.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 72,
+    "question": "Combien de temps conserver les journaux sous contrôle du fournisseur ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      19
+    ],
+    "reference_answer": "Au moins six mois sauf disposition contraire applicable.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 73,
+    "question": "Que faire si un système à haut risque est non conforme ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      20
+    ],
+    "reference_answer": "Prendre immédiatement les mesures correctives nécessaires et informer les acteurs concernés.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 74,
+    "question": "Le fournisseur doit-il coopérer avec les autorités ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      21
+    ],
+    "reference_answer": "Oui fournir informations et documentation sur demande motivée.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 75,
+    "question": "Un fournisseur hors UE doit-il désigner un mandataire ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      22
+    ],
+    "reference_answer": "Oui avant mise à disposition sur le marché de l’Union d’un système à haut risque.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 76,
+    "question": "Que doit vérifier un importateur avant mise sur le marché ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      23
+    ],
+    "reference_answer": "Évaluation de conformité, documentation, marquage CE et mandataire notamment.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 77,
+    "question": "Quelles vérifications incombent aux distributeurs ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      24
+    ],
+    "reference_answer": "Vérifier notamment marquage CE, déclaration et instructions requises.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 78,
+    "question": "Quand un distributeur devient-il fournisseur ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      25
+    ],
+    "reference_answer": "Notamment s’il appose son nom ou modifie substantiellement un système à haut risque.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 79,
+    "question": "Qui désigne les autorités notifiantes ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      28
+    ],
+    "reference_answer": "Chaque État membre désigne ou établit au moins une autorité notifiante.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 80,
+    "question": "Quelles exigences concernent les organismes notifiés ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      31
+    ],
+    "reference_answer": "Compétence, indépendance, impartialité et ressources appropriées notamment.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 81,
+    "question": "Quel effet ont les normes harmonisées ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      40
+    ],
+    "reference_answer": "Présomption de conformité pour les exigences couvertes par ces normes.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 82,
+    "question": "Quand la Commission peut-elle adopter des spécifications communes ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      41
+    ],
+    "reference_answer": "Sous les conditions prévues lorsque les normes harmonisées font défaut ou sont insuffisantes.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 83,
+    "question": "Comment évaluer la conformité d’un système à haut risque ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      43
+    ],
+    "reference_answer": "Selon les procédures applicables à sa catégorie et aux annexes pertinentes.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 84,
+    "question": "Qui établit la déclaration UE de conformité ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      47
+    ],
+    "reference_answer": "Le fournisseur établit une déclaration écrite pour chaque système à haut risque.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 85,
+    "question": "Quel marquage atteste la conformité ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      48
+    ],
+    "reference_answer": "Le marquage CE selon les modalités prévues.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 86,
+    "question": "Quand enregistrer certains systèmes à haut risque ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      49
+    ],
+    "reference_answer": "Avant mise sur le marché ou mise en service dans la base de données UE selon les cas.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 87,
+    "question": "Quand un modèle général présente-t-il un risque systémique ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      51
+    ],
+    "reference_answer": "Capacités à fort impact ou décision de la Commission selon les critères prévus.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 88,
+    "question": "Que doit faire un fournisseur dont le modèle atteint le seuil systémique ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      52
+    ],
+    "reference_answer": "Notifier la Commission sans retard et au plus tard dans les deux semaines selon les conditions prévues.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 89,
+    "question": "Les fournisseurs de modèles généraux hors UE doivent-ils avoir un mandataire ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      54
+    ],
+    "reference_answer": "Oui avant mise sur le marché, sous réserve des exceptions prévues.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 90,
+    "question": "Quelles obligations supplémentaires pour les modèles à risque systémique ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      55
+    ],
+    "reference_answer": "Évaluation, atténuation des risques systémiques, suivi des incidents et cybersécurité.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 91,
+    "question": "À quoi servent les codes de bonne pratique pour les modèles généraux ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      56
+    ],
+    "reference_answer": "Faciliter la bonne application des obligations du règlement.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 92,
+    "question": "Les États doivent-ils établir des bacs à sable réglementaires ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      57
+    ],
+    "reference_answer": "Au moins un bac à sable national opérationnel au plus tard le 2 août 2026, éventuellement conjoint.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 93,
+    "question": "Peut-on tester un système à haut risque en conditions réelles hors bac à sable ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      60
+    ],
+    "reference_answer": "Oui sous les conditions et garanties de l’article.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 94,
+    "question": "Le consentement est-il requis pour les essais en conditions réelles ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      61
+    ],
+    "reference_answer": "En principe consentement éclairé des participants, avec exception encadrée.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 95,
+    "question": "Quelles autorités nationales faut-il désigner ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      70
+    ],
+    "reference_answer": "Au moins une autorité notifiante et une autorité de surveillance du marché.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 96,
+    "question": "Que doit prévoir le suivi après commercialisation ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      72
+    ],
+    "reference_answer": "Un système documenté de collecte et analyse des données de performance sur la durée de vie.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 97,
+    "question": "Les incidents graves doivent-ils être signalés ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      73
+    ],
+    "reference_answer": "Oui aux autorités compétentes dans les délais prévus selon la gravité.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 98,
+    "question": "Peut-on déposer une plainte pour violation du règlement IA ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      85
+    ],
+    "reference_answer": "Oui auprès de l’autorité de surveillance du marché compétente.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 99,
+    "question": "Existe-t-il un droit à une explication des décisions individuelles ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      86
+    ],
+    "reference_answer": "Oui sous les conditions prévues pour certaines décisions fondées sur des systèmes à haut risque.",
+    "annotation_status": "a_valider"
+  },
+  {
+    "id": 100,
+    "question": "Quand le règlement IA devient-il généralement applicable ?",
+    "law": "AI Act",
+    "version": "2024",
+    "expected": [
+      113
+    ],
+    "reference_answer": "2 août 2026, avec plusieurs dates dérogatoires.",
+    "annotation_status": "a_valider"
+  }
 ]

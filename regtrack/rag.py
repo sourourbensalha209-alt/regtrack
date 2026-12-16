@@ -11,6 +11,7 @@ Principes :
   - si l'information n'est pas dans les extraits, le LLM répond « Je ne sais pas ».
 """
 import argparse
+import re
 
 from langchain_core.documents import Document
 from langchain_core.output_parsers import StrOutputParser
@@ -75,6 +76,10 @@ def answer(question: str, k: int = TOP_K, mode: str = "hybrid", rerank: bool = T
 
     text = get_chain().invoke({"context": format_docs(docs), "question": question})
     cited = cited_numbers(text, len(docs))
+    invalid = any(not 1 <= int(n) <= len(docs) for n in re.findall(r"\[(\d+)\]", text))
+    if invalid or not cited:
+        text = "Je ne sais pas : aucune réponse avec citations valides n’a pu être produite."
+        cited = []
     return {
         "question": question,
         "answer": text,

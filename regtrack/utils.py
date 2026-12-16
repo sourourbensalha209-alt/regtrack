@@ -26,19 +26,66 @@ def _units(text: str) -> list[str]:
             continue
         lines.append(pending + line)
         pending = ""
-    joined = "\n".join(lines)
-    return [s.strip() for s in re.split(r"(?<=[.;:])\s+|\n", joined) if s.strip()]
+    if pending:
+        lines.append(pending.strip())
+    units = []
+    for line in lines:
+        marker = re.match(r"^(?:\d+\.|\(?[a-z0-9]+\))\s+", line, re.I)
+        prefix = marker.group() if marker else ""
+        body = line[len(prefix):]
+        parts = re.split(r"(?<=[.;:!?])\s+", body)
+        units.extend((prefix if i == 0 else "") + part.strip() for i, part in enumerate(parts) if part.strip())
+    return units
+
 
 
 def diff_articles(old: str, new: str) -> dict:
-    """Diff phrase par phrase + taux de similarité (0 = tout a changé, 1 = identique)."""
+    """Compare les phrases sans dépendre de leur ordre ou de leur numérotation."""
+    from collections import Counter
+
+    def normalize(unit: str) -> str:
+        # Ignore les marqueurs de numérotation placés au début.
+        text = re.sub(
+            r"^\s*(?:\(?[a-z]\)|[a-z]\)|\(?\d+\)|\d+[.)])\s*",
+            "",
+            unit,
+            flags=re.IGNORECASE
+        )
+        # Ignore les différences de casse, d'espacement et de ponctuation finale.
+        text = re.sub(r"\s+", " ", text).strip().lower()
+        return text.rstrip(" .;:")
+
     a, b = _units(old), _units(new)
-    matcher = difflib.SequenceMatcher(None, a, b)
-    removed, added = [], []
-    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
-        if tag in ("replace", "delete"):
-            removed.extend(a[i1:i2])
-        if tag in ("replace", "insert"):
-            added.extend(b[j1:j2])
-    return {"similarity": round(difflib.SequenceMatcher(None, old, new).ratio(), 3),
-            "removed": removed, "added": added}
+
+    old_counts = Counter(normalize(unit) for unit in a)
+    new_counts = Counter(normalize(unit) for unit in b)
+
+    # Les phrases identiques restent reconnues même si elles ont été déplacées.
+    removed = []
+    added = []
+
+    remaining_new = new_counts.copy()
+
+    for unit in a:
+        key = normalize(unit)
+        if remaining_new[key] > 0:
+            remaining_new[key] -= 1
+        else:
+            removed.append(unit)
+
+    remaining_old = old_counts.copy()
+
+    for unit in b:
+        key = normalize(unit)
+        if remaining_old[key] > 0:
+            remaining_old[key] -= 1
+        else:
+            added.append(unit)
+
+    return {
+        "similarity": round(
+            difflib.SequenceMatcher(None, " ".join(old.split()), " ".join(new.split()), autojunk=False).ratio(), 3
+        ),
+        "removed": removed,
+        "added": added
+    }

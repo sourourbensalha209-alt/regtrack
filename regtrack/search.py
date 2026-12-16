@@ -5,6 +5,10 @@ Usage (test rapide en ligne de commande) :
     python -m regtrack.search "pratiques interdites" --law "AI Act" --version 2024 --mode sparse
 """
 import argparse
+import logging
+from time import perf_counter
+
+logger = logging.getLogger(__name__)
 from functools import lru_cache
 
 from langchain_core.documents import Document
@@ -34,6 +38,7 @@ def search(query: str, k: int = TOP_K, mode: str = "hybrid", **filters) -> list[
 @lru_cache
 def get_reranker():
     from sentence_transformers import CrossEncoder
+    logger.info("Initialisation reranker")
     return CrossEncoder(RERANKER_MODEL)
 
 
@@ -44,6 +49,7 @@ def retrieve(query: str, k: int = TOP_K, mode: str = "hybrid", rerank: bool = Tr
 
     candidate_k = max(k, N_CANDIDATES)
 
+    started = perf_counter()
     candidates = search(
         query,
         k=candidate_k,
@@ -51,13 +57,16 @@ def retrieve(query: str, k: int = TOP_K, mode: str = "hybrid", rerank: bool = Tr
         **filters
     )
 
+    logger.info("Recherche Qdrant: %.2fs", perf_counter() - started)
     if not candidates:
         return []
 
     if rerank:
+        started = perf_counter()
         scores = get_reranker().predict(
             [(query, doc.page_content) for doc in candidates]
         )
+        logger.info("Reranking: %.2fs", perf_counter() - started)
         ranked = sorted(
             zip(candidates, scores),
             key=lambda x: x[1],

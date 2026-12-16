@@ -4,11 +4,16 @@ de versions et le téléchargement des textes officiels (EUR-Lex) comme outils.
 Lancement (transport stdio) :
     python -m regtrack.mcp_server
 """
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
 from mcp.server.fastmcp import FastMCP
 
 from regtrack.config import CORPUS
 from regtrack.ingest import download
-from regtrack.search import citation, retrieve
 from regtrack.versions import compare_versions as _compare_versions
 from regtrack.versions import get_article as _get_article
 
@@ -26,12 +31,24 @@ def list_corpus() -> list[dict]:
 def search_articles(query: str, law: str | None = None, k: int = 5) -> list[dict]:
     """Recherche hybride (dense + BM25) avec reranking. Renvoie les k articles les plus
     pertinents avec leur citation exacte (ex. « AI Act (2024), art. 26 »)."""
-    filters = {"law": law} if law else {}
-    docs = retrieve(query, k=k, **filters)
-    return [{"citation": citation(d), "title": d.metadata.get("article_title", ""),
-             "law": d.metadata["law"], "version": d.metadata["version"],
-             "article": d.metadata["article"], "url": d.metadata.get("url", ""),
-             "text": d.page_content} for d in docs]
+    filters = {"status": "en_vigueur"}
+    if law:
+        filters["law"] = law
+    if not 1 <= k <= 20:
+        raise ValueError("k doit être compris entre 1 et 20")
+    # Isoler les modèles natifs du thread FastMCP et du flux JSON-RPC.
+    with tempfile.TemporaryDirectory(prefix="regtrack-mcp-") as directory:
+        output = Path(directory) / "result.json"
+        command = [sys.executable, "-m", "regtrack.mcp_search_worker",
+                   str(output), json.dumps({"query": query, "k": k, **filters})]
+        try:
+            subprocess.run(command, cwd=Path(__file__).resolve().parents[1],
+                           stdout=sys.stderr, stderr=sys.stderr, timeout=150, check=True)
+        except subprocess.TimeoutExpired as exc:
+            raise RuntimeError("Recherche MCP interrompue après 150 s ; consulter les logs du worker") from exc
+        except subprocess.CalledProcessError as exc:
+            raise RuntimeError("Échec du worker de recherche MCP ; consulter ses logs") from exc
+        return json.loads(output.read_text(encoding="utf-8"))
 
 
 @mcp.tool()
@@ -41,10 +58,10 @@ def get_article(law: str, version: str, article: str) -> dict:
 
 
 @mcp.tool()
-def compare_article_versions(law: str, article: str, v_old: str, v_new: str) -> dict:
+def compare_article_versions(law: str, article: str, v_old: str, v_new: str, article_new: str | None = None, summarize: bool = True) -> dict:
     """Compare un même article entre deux versions (ex. « AI Act », « 5 »,
     « 2021-proposition », « 2024 ») : différences exactes + résumé des changements."""
-    return _compare_versions(law, article, v_old, v_new)
+    return _compare_versions(law, article, v_old, v_new, article_new=article_new, summarize=summarize)
 
 
 @mcp.tool()

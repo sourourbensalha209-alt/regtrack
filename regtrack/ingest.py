@@ -63,7 +63,13 @@ def html_to_lines(html: str) -> list[str]:
     soup = BeautifulSoup(html, "html.parser")
     for tag in soup(["script", "style"]):
         tag.decompose()
-    text = soup.get_text("\n")
+    # Les subdivisions ELI isolent le dispositif des considérants et annexes.
+    headings = soup.select('.oj-ti-art, .ti-art')
+    containers = [h.parent for h in headings if h.parent.get('id', '').startswith('art_')]
+    if containers:
+        text = "\n".join(c.get_text("\n", strip=True) for c in containers)
+    else:
+        text = soup.get_text("\n")
     lines = [re.sub(r"\s+", " ", line).strip() for line in text.split("\n")]
     return [line for line in lines if line]
 
@@ -72,6 +78,11 @@ def split_articles(lines: list[str]) -> list[dict]:
     """Repère les en-têtes « Article N » et regroupe le texte qui suit."""
     articles, current = [], None
     for line in lines:
+        if re.match(r"^(CHAPITRE|SECTION|TITRE)\s+(?:[IVXLCDM]+|\d+)(?:\s|$)", line, re.I):
+            if current:
+                articles.append(current)
+                current = None
+            continue
         match = ARTICLE_RE.match(line)
         if match:
             if current:
@@ -130,6 +141,7 @@ def build_chunks(source: Source, articles: list[dict]) -> list[dict]:
                 "article": art["article"],
                 "article_title": art["title"],
                 "part": i,
+                "overlap_chars": min(CHUNK_OVERLAP, len(parts[i-2])) if i > 1 else 0,
                 "n_parts": len(parts),
                 "url": source.url,
             })
@@ -147,9 +159,12 @@ def main() -> None:
             download(source)
         if not is_valid_raw(source):
             print(f"[skip] {source.raw_file.name} absent ou vide" + manual_download_help(source))
-            continue
+            raise SystemExit("Corpus incomplet : ingestion annulée.")
         lines = html_to_lines(source.raw_file.read_text(encoding="utf-8", errors="ignore"))
         articles = split_articles(lines)
+        expected = {"32016R0679": 99, "32024R1689": 113, "52021PC0206": 85}[source.celex]
+        if {a["article"] for a in articles} != {str(i) for i in range(1, expected+1)}:
+            raise SystemExit(f"Corpus invalide : {source.celex}")
         records = build_chunks(source, articles)
         print(f"[parse] {source.law} {source.version}: "
               f"{len(articles)} articles -> {len(records)} chunks")

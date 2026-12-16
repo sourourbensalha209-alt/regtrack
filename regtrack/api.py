@@ -8,6 +8,11 @@ Les modules lourds (modèles, Qdrant) sont importés à la demande, pour que le 
 de l'API et les tests restent instantanés.
 """
 import importlib
+import os
+import logging
+from contextlib import asynccontextmanager
+from time import perf_counter
+from starlette.concurrency import run_in_threadpool
 from pathlib import Path
 
 from fastapi.responses import FileResponse
@@ -16,7 +21,25 @@ from pydantic import BaseModel, Field
 
 from regtrack.config import CORPUS
 
-app = FastAPI(title="RegTrack API", version="0.1.0",
+logger = logging.getLogger("uvicorn.error")
+
+
+def warmup():
+    from regtrack.search import retrieve
+    importlib.import_module("regtrack.agent")
+    started = perf_counter()
+    retrieve("Notification d'une violation de données", k=5, status="en_vigueur")
+    logger.info("Préchauffage terminé: %.2fs", perf_counter() - started)
+
+
+@asynccontextmanager
+async def lifespan(app):
+    if os.getenv("REGTRACK_WARMUP", "0") == "1":
+        await run_in_threadpool(warmup)
+    yield
+
+
+app = FastAPI(lifespan=lifespan, title="RegTrack API", version="0.1.0",
               description="Questions sur des textes réglementaires, avec citations. "
                           "Outil d'aide à la lecture, pas un avis juridique.")
 
@@ -33,7 +56,9 @@ class AskRequest(BaseModel):
 
 class CompareRequest(BaseModel):
     law: str = "AI Act"
-    article: str
+    article: str = Field(pattern=r"^\d{1,3}$")
+    article_new: str | None = Field(default=None, pattern=r"^\d{1,3}$")
+    summarize: bool = True
     v_old: str = "2021-proposition"
     v_new: str = "2024"
 
@@ -52,7 +77,16 @@ def corpus() -> list[dict]:
 @app.post("/ask")
 def ask(req: AskRequest) -> dict:
     agent = importlib.import_module("regtrack.agent")
-    out = agent.run(req.question)
+    started = perf_counter()
+    try:
+        out = agent.run(req.question)
+    except Exception as exc:
+        from groq import RateLimitError
+        if isinstance(exc, RateLimitError):
+            raise HTTPException(429, "Quota Groq atteint. Réessayez plus tard.") from exc
+        raise
+    finally:
+        logger.info("Requête agent: %.2fs", perf_counter() - started)
     return {"question": req.question, "intent": out.get("intent"),
             "answer": out["answer"], "sources": out["sources"]}
 
@@ -60,7 +94,7 @@ def ask(req: AskRequest) -> dict:
 @app.post("/compare")
 def compare(req: CompareRequest) -> dict:
     versions = importlib.import_module("regtrack.versions")
-    res = versions.compare_versions(req.law, req.article, req.v_old, req.v_new)
+    res = versions.compare_versions(req.law, req.article, req.v_old, req.v_new, summarize=req.summarize, article_new=req.article_new)
     if "error" in res:
         raise HTTPException(status_code=404, detail=res["error"])
     return res

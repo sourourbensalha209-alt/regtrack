@@ -95,7 +95,7 @@ footer{text-align:center;color:var(--muted);font-size:.78rem;padding:1.5rem}
     <section id="cmp" class="hidden">
       <div class="card">
         <div class="row">
-          <div style="width:140px"><label for="art">Article n°</label><input type="text" id="art" value="5"></div>
+          <div style="width:140px"><label for="art">Article n°</label><input type="text" id="art" value="5"></div><div><label for="artnew">Article 2024 (facultatif)</label><input id="artnew" placeholder="Même numéro"></div>
           <button class="btn" id="goc">Comparer</button>
           <span style="color:var(--muted);font-size:.85rem">AI Act : proposition 2021 → version finale 2024</span>
         </div>
@@ -109,7 +109,7 @@ footer{text-align:center;color:var(--muted);font-size:.78rem;padding:1.5rem}
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const md = t => DOMPurify.sanitize(marked.parse(String(t ?? "")));
+const md = t => window.DOMPurify && window.marked ? DOMPurify.sanitize(marked.parse(String(t ?? ""))) : esc(t).replace(/\n/g, "<br>");
 const EXAMPLES = [
   "Quelles obligations pour un système d'IA à haut risque ?",
   "Quel est le délai de notification d'une violation de données ?",
@@ -181,6 +181,7 @@ $("#q").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey |
 // comparaison
 function wordDiff(a, b) {
   const x = a.split(/\s+/).filter(Boolean), y = b.split(/\s+/).filter(Boolean), n = x.length, m = y.length;
+  if (n * m > 4000000) return [esc(a), esc(b)];
   const dp = Array.from({length: n + 1}, () => new Uint16Array(m + 1));
   for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--)
     dp[i][j] = x[i] === y[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
@@ -199,7 +200,7 @@ $("#goc").onclick = async () => {
   const art = $("#art").value.trim(); if (!art) return;
   $("#goc").disabled = true; loading($("#outc"), "Comparaison en cours…");
   try {
-    const res = await post("/compare", {article: art});
+    const res = await post("/compare", {article: art, article_new: $("#artnew").value.trim() || null});
     const [l, r] = wordDiff(String(res.old?.text ?? ""), String(res.new?.text ?? ""));
     $("#outc").innerHTML = `<div class="card"><h3>Résumé des changements · article ${esc(art)}</h3><div class="answer">${md(res.summary)}</div></div>
       <div class="cols">

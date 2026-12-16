@@ -46,8 +46,8 @@ N_CANDIDATES = 20    # candidats avant reranking
 
 # --- Découpage --------------------------------------------------------------
 # Un article = un chunk. Seuls les articles trop longs sont redécoupés.
-MAX_CHUNK_CHARS = 1500
-CHUNK_OVERLAP = 150
+MAX_CHUNK_CHARS = int(os.getenv("MAX_CHUNK_CHARS", "1500"))
+CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "150"))
 
 
 @dataclass(frozen=True)

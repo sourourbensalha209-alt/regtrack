@@ -9,13 +9,15 @@ obligations de transparence : art. 52 en 2021, art. 50 en 2024).
 """
 import argparse
 
+from groq import RateLimitError, APIConnectionError, APITimeoutError
+
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from qdrant_client import models
 
 from regtrack.config import COLLECTION_NAME, CHUNK_OVERLAP
 from regtrack.llm import get_llm
-from regtrack.store import get_store
+from regtrack.store import get_client
 from regtrack.utils import diff_articles
 
 
@@ -37,13 +39,15 @@ def get_article(law: str, version: str, article: str) -> dict | None:
         ),
     ])
 
-    points, _ = get_store().client.scroll(
-        COLLECTION_NAME,
-        scroll_filter=flt,
-        limit=50,
-        with_payload=True,
-        with_vectors=False
-    )
+    points, offset = [], None
+    client = get_client()
+    while True:
+        batch, offset = client.scroll(COLLECTION_NAME, scroll_filter=flt,
+                                      limit=100, offset=offset, with_payload=True,
+                                      with_vectors=False)
+        points.extend(batch)
+        if offset is None:
+            break
 
     if not points:
         return None
@@ -54,6 +58,9 @@ def get_article(law: str, version: str, article: str) -> dict | None:
     )
 
     meta = parts[0].payload["metadata"]
+    expected = meta.get("n_parts", len(parts))
+    if [p.payload["metadata"]["part"] for p in parts] != list(range(1, expected + 1)):
+        raise ValueError("Index incomplet ou dupliqué : relancer index --recreate")
     body = ""
 
     for point in parts:
@@ -61,7 +68,7 @@ def get_article(law: str, version: str, article: str) -> dict | None:
         part_text = content.split("\n", 1)[-1]
 
         if body:
-            max_overlap = min(CHUNK_OVERLAP, len(body), len(part_text))
+            max_overlap = min(point.payload["metadata"].get("overlap_chars", CHUNK_OVERLAP), len(body), len(part_text))
 
             for size in range(max_overlap, 0, -1):
                 if body.endswith(part_text[:size]):
@@ -119,7 +126,9 @@ RÈGLES OBLIGATOIRES :
 12. Ne présente jamais une interprétation comme une disposition explicitement écrite.
 13. Si un passage est incomplet, ambigu ou absent des textes fournis, indique-le.
 14. Si tu ne peux pas vérifier une information dans les textes, ne l'affirme pas.
-15. Présente entre 4 et 8 changements importants si le contenu le permet. Ne crée pas de changements artificiels pour atteindre ce nombre.
+15. Vérifie que le texte de chaque version semble complet avant de comparer. Si un texte est tronqué ou incomplet, signale cette limite.
+16. Effectue une vérification finale : compare chaque point et paragraphe des deux versions avec les changements annoncés. Aucun ajout ou changement important ne doit être omis.
+17. Présente entre 4 et 8 changements importants si le contenu le permet. Ne crée pas de changements artificiels pour atteindre ce nombre.
 
 FORMAT DE RÉPONSE :
 
@@ -148,8 +157,8 @@ Ne complète jamais les textes avec des connaissances externes.
 
 
 def compare_versions(law: str, article: str, v_old: str, v_new: str,
-                     summarize: bool = True) -> dict:
-    old, new = get_article(law, v_old, article), get_article(law, v_new, article)
+                     summarize: bool = True, article_new: str | None = None) -> dict:
+    old, new = get_article(law, v_old, article), get_article(law, v_new, article_new or article)
     missing = [v for v, art in [(v_old, old), (v_new, new)] if art is None]
     if missing:
         return {"error": f"Article {article} introuvable dans {law}, version(s) : "
@@ -157,10 +166,17 @@ def compare_versions(law: str, article: str, v_old: str, v_new: str,
     result = {"law": law, "article": str(article),
               "old": old, "new": new, **diff_articles(old["text"], new["text"])}
     if summarize:
-        chain = SUMMARY_PROMPT | get_llm() | StrOutputParser()
-        result["summary"] = chain.invoke({"law": law, "article": article,
-                                          "v_old": v_old, "old": old["text"],
-                                          "v_new": v_new, "new": new["text"]})
+        try:
+            chain = SUMMARY_PROMPT | get_llm() | StrOutputParser()
+            result["summary"] = chain.invoke({"law": law, "article": f"{article} → {article_new or article}",
+                                              "v_old": v_old, "old": old["text"],
+                                              "v_new": v_new, "new": new["text"]})
+            result["summary_status"] = "generated"
+        except (RateLimitError, APIConnectionError, APITimeoutError):
+            result["summary"] = "Résumé IA temporairement indisponible. Les différences textuelles restent disponibles."
+            result["summary_status"] = "unavailable"
+    else:
+        result["summary_status"] = "not_requested"
     return result
 
 
@@ -170,9 +186,11 @@ def main() -> None:
     parser.add_argument("article")
     parser.add_argument("v_old")
     parser.add_argument("v_new")
+    parser.add_argument("--article-new")
+    parser.add_argument("--no-summary", action="store_true")
     args = parser.parse_args()
 
-    res = compare_versions(args.law, args.article, args.v_old, args.v_new)
+    res = compare_versions(args.law, args.article, args.v_old, args.v_new, summarize=not args.no_summary, article_new=args.article_new)
     if "error" in res:
         print(res["error"])
         return
@@ -180,7 +198,7 @@ def main() -> None:
           f"-> {res['new']['title']}")
     print(f"Similarité : {res['similarity']:.0%} | "
           f"{len(res['removed'])} phrases retirées, {len(res['added'])} ajoutées\n")
-    print(res["summary"])
+    print(res.get("summary", res["added"]))
 
 
 if __name__ == "__main__":

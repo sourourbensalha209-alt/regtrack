@@ -41,7 +41,7 @@ def load_documents() -> list[Document]:
 
 def point_id(doc: Document) -> str:
     """Identifiant stable : même chunk + même texte = même point."""
-    key = f"{doc.metadata['chunk_id']}:{doc.metadata['content_hash']}"
+    key = json.dumps(doc.metadata, sort_keys=True, ensure_ascii=False)
     return str(uuid.uuid5(uuid.NAMESPACE_URL, key))
 
 
@@ -68,6 +68,8 @@ def main() -> None:
     args = parser.parse_args()
 
     docs = load_documents()
+    if not docs:
+        raise SystemExit("Corpus vide : indexation annulée")
     ids = [point_id(d) for d in docs]
     client = QdrantClient(**qdrant_location())
 
@@ -77,7 +79,7 @@ def main() -> None:
 
     if not client.collection_exists(COLLECTION_NAME):
         client.close()  # en mode local, un seul client peut ouvrir le dossier
-        QdrantVectorStore.from_documents(
+        store = QdrantVectorStore.from_documents(
             docs, ids=ids,
             embedding=dense_embeddings(),
             sparse_embedding=sparse_embeddings(),
@@ -85,7 +87,7 @@ def main() -> None:
             collection_name=COLLECTION_NAME,
             **qdrant_location(),
         )
-        client = QdrantClient(**qdrant_location())
+        client = store.client
         create_payload_indexes(client)
         print(f"[index] collection créée : {len(docs)} chunks indexés")
     else:
@@ -105,6 +107,7 @@ def main() -> None:
 
     total = client.count(COLLECTION_NAME).count
     print(f"[index] total dans '{COLLECTION_NAME}' : {total} points")
+    client.close()
 
 
 if __name__ == "__main__":

@@ -1,5 +1,6 @@
 """Agent LangGraph : comprend la question, puis choisit entre réponse RAG et comparaison de versions."""
 import re
+import os
 from typing import Optional, TypedDict
 
 from langgraph.graph import END, StateGraph
@@ -29,7 +30,7 @@ def detect_intent(question: str) -> tuple[str, Optional[str]]:
     """Renvoie (intention, numéro d'article). Une comparaison exige un article identifiable."""
     match = ARTICLE_PATTERN.search(question)
     article = match.group(1) if match else None
-    if COMPARE_PATTERN.search(question) and article:
+    if COMPARE_PATTERN.search(question) and article and not re.search(r"RGPD|GDPR", question, re.I):
         return "compare", article
     return "answer", article
 
@@ -45,20 +46,27 @@ def route(state: AgentState) -> str:
 
 def answer_node(state: AgentState) -> AgentState:
     result = rag_answer(state["question"])
-    return {"answer": result["answer"], "sources": result["cited"] or result["sources"]}
+    return {"answer": result["answer"], "sources": result["cited"]}
 
 
 def compare_node(state: AgentState) -> AgentState:
     article = state["article"]
-    res = compare_versions(COMPARE_LAW, article, V_OLD, V_NEW)
+    numbers = ARTICLE_PATTERN.findall(state["question"])
+    args = dict(law=COMPARE_LAW, article=article, v_old=V_OLD, v_new=V_NEW,
+                article_new=numbers[1] if len(numbers) > 1 else None)
+    if os.getenv("REGTRACK_USE_MCP", "0") == "1":
+        from regtrack.mcp_client import compare_via_mcp
+        res = compare_via_mcp(**args)
+    else:
+        res = compare_versions(**args)
     if "error" in res:
         # article absent d'une des versions (ex. renumérotation) : on retombe sur une réponse RAG classique
         result = rag_answer(state["question"])
         note = f"({res['error']}. Réponse basée sur la recherche classique.)\n\n"
-        return {"answer": note + result["answer"], "sources": result["cited"] or result["sources"]}
+        return {"answer": note + result["answer"], "sources": result["cited"]}
 
     sources = [
-        {"n": i, "citation": f"{COMPARE_LAW} ({art['version']}), art. {article}",
+        {"n": i, "citation": f"{COMPARE_LAW} ({art['version']}), art. {art['article']}",
          "title": art["title"], "url": art["url"]}
         for i, art in enumerate([res["old"], res["new"]], start=1)
     ]

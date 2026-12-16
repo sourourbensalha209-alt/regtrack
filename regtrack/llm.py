@@ -9,7 +9,7 @@ from regtrack.config import JUDGE_MODEL, LLM_MODEL
 @lru_cache
 def get_llm(model: str = LLM_MODEL) -> ChatGroq:
     # temperature=0 : réponses factuelles et reproductibles (pas de créativité en RAG)
-    return ChatGroq(model=model, temperature=0)
+    return ChatGroq(model=model, temperature=0, max_retries=2, timeout=60)
 
 
 def get_judge() -> ChatGroq:
