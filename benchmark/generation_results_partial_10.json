@@ -1,14 +1,14 @@
 {
-  "fidelite": 0.851,
-  "pertinence": 0.92,
-  "citations": 0.938,
+  "fidelite": 0.876,
+  "pertinence": 0.901,
+  "citations": 0.89,
   "n": 10,
   "effectifs": {
-    "fidelite": 8,
-    "pertinence": 8,
-    "citations": 8
+    "fidelite": 10,
+    "pertinence": 10,
+    "citations": 10
   },
-  "complete": false,
+  "complete": true,
   "methode": "joint-v2",
   "generateur": "openai/gpt-oss-20b",
   "juge": "openai/gpt-oss-120b"
